@@ -1,317 +1,379 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Medical Imaging Portfolio</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            primary: '#0ea5e9',
-            dark: '#0f172a',
-            card: '#1e293b',
-          },
-          fontFamily: {
-            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
-          }
-        }
-      }
-    }
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css" />
+  <title>Kevin Wang · Learning design portfolio</title>
+  <meta name="claude:search" content="A learning design portfolio for a medical student who builds study tools. It lays out a vision for one learning engine that picks a teaching lens for each kind of knowledge, then shows the projects behind it: a 3D ward game, a biochemistry map, short videos with built-in questions, story films, 3D body tours, an Anki add-on, and early Greek and statistics prototypes. Warm paper background, cardinal red accents, serif headings." />
+  <meta name="description" content="Kevin Wang designs learning experiences: games, maps, films, 3D tours and short videos, each chosen for the kind of knowledge it teaches, and a plan to unify them into one learning engine." />
+  <meta name="theme-color" content="#f6f2ea" />
+  <meta property="og:title" content="Kevin Wang · Learning design portfolio" />
+  <meta property="og:description" content="Every kind of knowledge deserves its own way to be taught. A learning design portfolio." />
+  <meta property="og:image" content="assets/notochord/originals-reef.webp" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238c1515'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='700' fill='white' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css" />
 </head>
-<body class="bg-dark text-slate-200 font-['Inter']">
+<body>
 
   <!-- NAV -->
-  <nav class="fixed top-0 w-full z-50 bg-dark/80 backdrop-blur border-b border-slate-800">
-    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-      <span class="font-mono text-primary font-semibold tracking-tight">med-imaging.dev</span>
-      <div class="flex gap-8 text-sm text-slate-400">
-        <a href="#about"    class="hover:text-white transition">About</a>
-        <a href="#projects" class="hover:text-white transition">Projects</a>
-        <a href="#stack"    class="hover:text-white transition">Stack</a>
-        <a href="#contact"  class="hover:text-white transition">Contact</a>
-      </div>
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="#top"><span class="brand-dot"></span>Kevin Wang</a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#vision">Vision</a>
+        <a href="#work">Work</a>
+        <a href="#process" class="hide-sm">Process</a>
+        <a href="#next" class="hide-sm">Next</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <!-- HERO -->
-  <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
-    <canvas id="hero-canvas" class="absolute inset-0 w-full h-full opacity-40"></canvas>
-    <div class="relative z-10 text-center px-6 max-w-3xl mx-auto">
-      <p class="font-mono text-primary text-sm tracking-widest uppercase mb-4">Medical Imaging Engineer</p>
-      <h1 class="text-5xl md:text-6xl font-bold text-white leading-tight mb-6">
-        3D Slicer &amp; <br/>Clinical Image Computing
-      </h1>
-      <p class="text-slate-400 text-lg mb-10 leading-relaxed">
-        Segmentation pipelines · Python scripting · Clinical visualization · DICOM workflows
-      </p>
-      <div class="flex gap-4 justify-center">
-        <a href="#projects" class="bg-primary hover:bg-sky-400 text-white px-6 py-3 rounded-lg font-semibold transition">View Projects</a>
-        <a href="https://github.com" target="_blank" class="border border-slate-600 hover:border-primary text-slate-300 hover:text-white px-6 py-3 rounded-lg font-semibold transition">GitHub</a>
-      </div>
-    </div>
-    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce text-slate-600">
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-    </div>
-  </section>
+  <main id="top">
 
-  <!-- ABOUT -->
-  <section id="about" class="py-24 px-6 max-w-6xl mx-auto">
-    <p class="font-mono text-primary text-xs tracking-widest uppercase mb-2">01 / about</p>
-    <h2 class="text-3xl font-bold text-white mb-12">Skills &amp; Expertise</h2>
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-      <!-- skill cards -->
-      <div class="bg-card rounded-xl p-5 border border-slate-700 hover:border-primary transition">
-        <div class="text-primary text-2xl mb-3">⬡</div>
-        <h3 class="font-semibold text-white mb-1">3D Slicer</h3>
-        <p class="text-slate-400 text-sm">Custom extensions, scripted modules, SlicerAI</p>
-      </div>
-      <div class="bg-card rounded-xl p-5 border border-slate-700 hover:border-primary transition">
-        <div class="text-primary text-2xl mb-3">⬡</div>
-        <h3 class="font-semibold text-white mb-1">Python</h3>
-        <p class="text-slate-400 text-sm">SimpleITK, PyDICOM, MONAI, NumPy, nibabel</p>
-      </div>
-      <div class="bg-card rounded-xl p-5 border border-slate-700 hover:border-primary transition">
-        <div class="text-primary text-2xl mb-3">⬡</div>
-        <h3 class="font-semibold text-white mb-1">Segmentation</h3>
-        <p class="text-slate-400 text-sm">nnU-Net, TotalSegmentator, ITK-SNAP</p>
-      </div>
-      <div class="bg-card rounded-xl p-5 border border-slate-700 hover:border-primary transition">
-        <div class="text-primary text-2xl mb-3">⬡</div>
-        <h3 class="font-semibold text-white mb-1">DICOM / PACS</h3>
-        <p class="text-slate-400 text-sm">pynetdicom, OHIF, Orthanc, WADO-RS</p>
-      </div>
-      <div class="bg-card rounded-xl p-5 border border-slate-700 hover:border-primary transition">
-        <div class="text-primary text-2xl mb-3">⬡</div>
-        <h3 class="font-semibold text-white mb-1">VTK / ITK</h3>
-        <p class="text-slate-400 text-sm">Volume rendering, mesh processing, filters</p>
-      </div>
-      <div class="bg-card rounded-xl p-5 border border-slate-700 hover:border-primary transition">
-        <div class="text-primary text-2xl mb-3">⬡</div>
-        <h3 class="font-semibold text-white mb-1">ML / DL</h3>
-        <p class="text-slate-400 text-sm">PyTorch, MONAI, model inference pipelines</p>
-      </div>
-      <div class="bg-card rounded-xl p-5 border border-slate-700 hover:border-primary transition">
-        <div class="text-primary text-2xl mb-3">⬡</div>
-        <h3 class="font-semibold text-white mb-1">Visualization</h3>
-        <p class="text-slate-400 text-sm">VTK.js, Plotly, Dash, Cornerstone.js</p>
-      </div>
-      <div class="bg-card rounded-xl p-5 border border-slate-700 hover:border-primary transition">
-        <div class="text-primary text-2xl mb-3">⬡</div>
-        <h3 class="font-semibold text-white mb-1">Clinical RT</h3>
-        <p class="text-slate-400 text-sm">SlicerRT, DVH, dose-volume analysis</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects" class="py-24 px-6 bg-slate-900/40">
-    <div class="max-w-6xl mx-auto">
-      <p class="font-mono text-primary text-xs tracking-widest uppercase mb-2">02 / projects</p>
-      <h2 class="text-3xl font-bold text-white mb-12">Featured Work</h2>
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-        <!-- Project 1 -->
-        <div class="project-card bg-card rounded-xl border border-slate-700 hover:border-primary transition overflow-hidden group">
-          <div class="h-44 bg-gradient-to-br from-sky-900 to-slate-900 flex items-center justify-center relative overflow-hidden">
-            <canvas class="seg-preview w-full h-full absolute inset-0" data-color="#0ea5e9"></canvas>
-            <span class="relative z-10 text-6xl">🧠</span>
-          </div>
-          <div class="p-6">
-            <div class="flex gap-2 mb-3 flex-wrap">
-              <span class="tag">MONAI</span><span class="tag">BraTS</span><span class="tag">SlicerAI</span>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Learning design &middot; Medical education</p>
+          <h1 style="margin-top:20px">Every kind of knowledge deserves its <em>own</em> way to be taught.</h1>
+          <p class="lede">I'm Kevin Wang, a medical science student who designs the tools I wish I'd had. I've built hundreds of learning experiences, from 3D body tours to story films to a clinical game, and tested every one on myself first. Now I'm working to turn them into one learning engine any teacher can use, in any subject.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#vision">Read the vision <span class="arr">&rarr;</span></a>
+            <a class="btn" href="#work">See the work</a>
             </div>
-            <h3 class="text-white font-semibold text-lg mb-2">AutoSeg-Brain</h3>
-            <p class="text-slate-400 text-sm mb-4">Automated brain tumor segmentation on BraTS multimodal MRI. Python module with auto-inference, label overlay, and PDF report export.</p>
-            <div class="flex gap-3">
-              <a href="projects/autoseg-brain.html" class="text-primary text-sm hover:underline">Case Study →</a>
-              <a href="https://github.com" target="_blank" class="text-slate-500 text-sm hover:text-white">GitHub</a>
-            </div>
+          <div class="hero-meta">
+            <span>Master of Medical Science, Touro University California</span>
+            <span>B.S. Neurobiology, Physiology &amp; Behavior, UC Davis</span>
           </div>
         </div>
-
-        <!-- Project 2 -->
-        <div class="project-card bg-card rounded-xl border border-slate-700 hover:border-primary transition overflow-hidden">
-          <div class="h-44 bg-gradient-to-br from-red-900 to-slate-900 flex items-center justify-center relative overflow-hidden">
-            <canvas class="seg-preview w-full h-full absolute inset-0" data-color="#f87171"></canvas>
-            <span class="relative z-10 text-6xl">🫀</span>
-          </div>
-          <div class="p-6">
-            <div class="flex gap-2 mb-3 flex-wrap">
-              <span class="tag">VMTK</span><span class="tag">CTA</span><span class="tag">VTK</span>
-            </div>
-            <h3 class="text-white font-semibold text-lg mb-2">CTA-Vessel-Tree</h3>
-            <p class="text-slate-400 text-sm mb-4">Aorta &amp; coronary vessel extraction with centerline metrics — diameter, tortuosity, and length — exported as interactive 3D JSON.</p>
-            <div class="flex gap-3">
-              <a href="projects/cta-vessel-tree.html" class="text-primary text-sm hover:underline">Case Study →</a>
-              <a href="https://github.com" target="_blank" class="text-slate-500 text-sm hover:text-white">GitHub</a>
-            </div>
-          </div>
+        <div class="hero-stack reveal" aria-hidden="true">
+          <div class="shot browser s1"><img src="assets/notochord/originals-reef.webp" alt="" width="1440" height="900" /></div>
+          <div class="shot browser s2"><img src="assets/notochord/biochem-map.webp" alt="" width="1440" height="900" loading="lazy" /></div>
+          <div class="phone s3"><img src="assets/notochord/short-e41.webp" alt="" width="540" height="960" /></div>
         </div>
-
-        <!-- Project 3 -->
-        <div class="project-card bg-card rounded-xl border border-slate-700 hover:border-primary transition overflow-hidden">
-          <div class="h-44 bg-gradient-to-br from-emerald-900 to-slate-900 flex items-center justify-center relative overflow-hidden">
-            <canvas class="seg-preview w-full h-full absolute inset-0" data-color="#34d399"></canvas>
-            <span class="relative z-10 text-6xl">🫁</span>
-          </div>
-          <div class="p-6">
-            <div class="flex gap-2 mb-3 flex-wrap">
-              <span class="tag">LIDC-IDRI</span><span class="tag">SimpleITK</span><span class="tag">Pandas</span>
-            </div>
-            <h3 class="text-white font-semibold text-lg mb-2">LungNodule-Tracker</h3>
-            <p class="text-slate-400 text-sm mb-4">Longitudinal lung nodule growth analysis on LIDC-IDRI. Volume comparison across timepoints with growth-rate charting.</p>
-            <div class="flex gap-3">
-              <a href="projects/lungnodule-tracker.html" class="text-primary text-sm hover:underline">Case Study →</a>
-              <a href="https://github.com" target="_blank" class="text-slate-500 text-sm hover:text-white">GitHub</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 4 -->
-        <div class="project-card bg-card rounded-xl border border-slate-700 hover:border-primary transition overflow-hidden">
-          <div class="h-44 bg-gradient-to-br from-purple-900 to-slate-900 flex items-center justify-center relative overflow-hidden">
-            <canvas class="seg-preview w-full h-full absolute inset-0" data-color="#a78bfa"></canvas>
-            <span class="relative z-10 text-6xl">☢️</span>
-          </div>
-          <div class="p-6">
-            <div class="flex gap-2 mb-3 flex-wrap">
-              <span class="tag">SlicerRT</span><span class="tag">TCIA</span><span class="tag">Plotly</span>
-            </div>
-            <h3 class="text-white font-semibold text-lg mb-2">DICOM-RT-Dose-Viz</h3>
-            <p class="text-slate-400 text-sm mb-4">Radiation therapy dose color-mapping on Head-Neck CT with interactive DVH curves rendered in the browser via Plotly/Dash.</p>
-            <div class="flex gap-3">
-              <a href="projects/dicom-rt-dose-viz.html" class="text-primary text-sm hover:underline">Case Study →</a>
-              <a href="https://github.com" target="_blank" class="text-slate-500 text-sm hover:text-white">GitHub</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 5 -->
-        <div class="project-card bg-card rounded-xl border border-slate-700 hover:border-primary transition overflow-hidden">
-          <div class="h-44 bg-gradient-to-br from-orange-900 to-slate-900 flex items-center justify-center relative overflow-hidden">
-            <canvas class="seg-preview w-full h-full absolute inset-0" data-color="#fb923c"></canvas>
-            <span class="relative z-10 text-6xl">🔌</span>
-          </div>
-          <div class="p-6">
-            <div class="flex gap-2 mb-3 flex-wrap">
-              <span class="tag">Extension</span><span class="tag">Qt</span><span class="tag">CMake</span>
-            </div>
-            <h3 class="text-white font-semibold text-lg mb-2">Slicer-Extension-Demo</h3>
-            <p class="text-slate-400 text-sm mb-4">Packaged, installable 3D Slicer extension with clean Qt UI, Python logic, unit tests, and full Extension Catalog documentation.</p>
-            <div class="flex gap-3">
-              <a href="projects/slicer-extension-demo.html" class="text-primary text-sm hover:underline">Case Study →</a>
-              <a href="https://github.com" target="_blank" class="text-slate-500 text-sm hover:text-white">GitHub</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 7 — Anatomy Atlas -->
-        <div class="project-card bg-card rounded-xl border border-slate-700 hover:border-primary transition overflow-hidden">
-          <div class="h-44 bg-gradient-to-br from-teal-900 to-slate-900 flex items-center justify-center relative overflow-hidden">
-            <canvas class="seg-preview w-full h-full absolute inset-0" data-color="#2dd4bf"></canvas>
-            <span class="relative z-10 text-6xl">🫀</span>
-          </div>
-          <div class="p-6">
-            <div class="flex gap-2 mb-3 flex-wrap">
-              <span class="tag">Education</span><span class="tag">VTK</span><span class="tag">Quiz Mode</span>
-            </div>
-            <h3 class="text-white font-semibold text-lg mb-2">Anatomy Atlas</h3>
-            <p class="text-slate-400 text-sm mb-4">Interactive 3D Slicer module — click organs to explore clinical notes, filter by system, quiz mode for medical students.</p>
-            <div class="flex gap-3">
-              <a href="projects/anatomy-atlas.html" class="text-primary text-sm hover:underline">Case Study →</a>
-              <a href="https://github.com/Kwang316/anatomy-atlas" target="_blank" class="text-slate-500 text-sm hover:text-white">GitHub</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 6 -->
-        <div class="project-card bg-card rounded-xl border border-slate-700 hover:border-primary transition overflow-hidden">
-          <div class="h-44 bg-gradient-to-br from-cyan-900 to-slate-900 flex items-center justify-center relative overflow-hidden">
-            <canvas class="seg-preview w-full h-full absolute inset-0" data-color="#22d3ee"></canvas>
-            <span class="relative z-10 text-6xl">🫀</span>
-          </div>
-          <div class="p-6">
-            <div class="flex gap-2 mb-3 flex-wrap">
-              <span class="tag">VTK</span><span class="tag">No AI</span><span class="tag">Transfer Fn</span>
-            </div>
-            <h3 class="text-white font-semibold text-lg mb-2">3D Volume Renderer</h3>
-            <p class="text-slate-400 text-sm mb-4">Pure VTK transfer functions isolating bone, vessels, and soft tissue from a chest CT. Exported as a 360° turntable GIF/MP4.</p>
-            <div class="flex gap-3">
-              <a href="projects/volume-renderer.html" class="text-primary text-sm hover:underline">Case Study →</a>
-              <a href="https://github.com/Kwang316/Kwang316.github.io" target="_blank" class="text-slate-500 text-sm hover:text-white">GitHub</a>
-            </div>
-          </div>
-        </div>
-
       </div>
+    </section>
+
+    <!-- VISION -->
+    <section class="section alt" id="vision">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">The vision</span>
+            <h2>One engine, many lenses.</h2>
+          </div>
+          <p>Most study tools pick one format and use it for everything: flashcards for anatomy, flashcards for reasoning, flashcards for language. I think the format should follow the knowledge. A spatial idea should be walked through in space; a process should be played; a mechanism should be built.</p>
+        </div>
+
+        <div class="layers reveal" aria-label="The five layers of the learning engine">
+          <div class="layer"><span class="k">Layer 1</span><b>Input</b><span>The learner's real course: lecture slides, objectives, past exam questions, recordings.</span></div>
+          <div class="layer"><span class="k">Layer 2</span><b>Encoding lenses</b><span>A game, map, film, 3D tour or short video, chosen for the kind of knowledge.</span></div>
+          <div class="layer"><span class="k">Layer 3</span><b>Retrieval</b><span>Free recall first, then questions, asked at the moment each idea is taught.</span></div>
+          <div class="layer"><span class="k">Layer 4</span><b>Structure</b><span>Cited objectives in a knowledge graph that links ideas across subjects.</span></div>
+          <div class="layer"><span class="k">Layer 5</span><b>Feedback</b><span>Mastery per concept and spaced review; a missed idea returns through a different lens.</span></div>
+        </div>
+
+        <div class="lens-table reveal">
+          <div class="lens-row head"><span>Kind of knowledge</span><span class="q">What the learner has to do</span><span>Lens I build for it</span></div>
+          <div class="lens-row"><span class="kind">Spatial</span><span class="q">Know where things are and how they connect</span><span class="lens"><a href="#tours">3D body tours</a>, <a href="#map">maps drawn inside the cell</a></span></div>
+          <div class="lens-row"><span class="kind">Procedural</span><span class="q">Carry out a sequence and decide at each step</span><span class="lens"><a href="#game">A clinical game</a>, worked walkthroughs</span></div>
+          <div class="lens-row"><span class="kind">Causal</span><span class="q">Explain why a system is built the way it is</span><span class="lens"><a href="#shorts">Build-style short videos</a>, <a href="#films">story films</a></span></div>
+          <div class="lens-row"><span class="kind">Perceptual</span><span class="q">Recognize a structure in a real image</span><span class="lens">Image occlusion on the original lecture images</span></div>
+          <div class="lens-row"><span class="kind">Factual</span><span class="q">Hold many details for years</span><span class="lens">Spaced retrieval, synced into the learner's own <a href="#sync">Anki</a></span></div>
+        </div>
+
+        <p class="callout reveal">The lens is chosen by the concept, not by a learner's supposed "learning style." Learners differ in what they already know and care about, so the story, the examples and the art style are what I personalize.</p>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="section-head reveal" style="margin-bottom:0">
+          <div>
+            <span class="eyebrow">The work</span>
+            <h2>Each lens, built and tested.</h2>
+          </div>
+          <p>Most of these began as tools for my own medical courses, and several now live inside Notochord, the study platform I help build ("Your lecture. &infin; ways to study."). Each one starts from the professor's real objectives and ends in active recall.</p>
+        </div>
+
+        <div style="margin-top:clamp(80px,11vw,140px)">
+
+          <!-- 1 Clinical Descent -->
+          <article id="game" class="feature reveal">
+            <div class="media">
+              <div class="cover" role="img" aria-label="Clinical Descent: Ward 5B, a 3D inpatient teaching game">
+                <div class="floor"></div>
+                <div class="bed"></div>
+                <div class="monitor">
+                  <svg viewBox="0 0 120 90" fill="none" stroke="#7ff5c8" stroke-width="2"><path d="M4 56 H34 L40 40 L46 70 L54 18 L62 62 L68 56 H116" /><text x="8" y="22" fill="#7ff5c8" stroke="none" font-size="13" font-family="monospace">HR 112</text></svg>
+                </div>
+                <div class="hud-top">
+                  <div class="hud-brand"><i>&#10010;</i><div>CLINICAL DESCENT<small>WARD 5B</small></div></div>
+                  <div class="hud-phase">PHASE 2 &middot; EXAMINE</div>
+                </div>
+                <div class="mission">
+                  <div class="k">BED 3 &middot; ADMISSION</div>
+                  <div class="t">Short of breath since this morning. Find out why.</div>
+                  <div class="bar"><i></i></div>
+                </div>
+                <div class="title">Ward 5B</div>
+                <div class="tools"><span>&#9673;</span><span class="on">&#9825;</span><span>&#9883;</span><span>&#9783;</span><span>&#9877;</span><span>&#9874;</span><span>&#9906;</span><span>&#9744;</span><span>&#8634;</span></div>
+              </div>
+            </div>
+            <div>
+              <div class="num"><i>01</i> Game <span class="lensTag">Procedural</span></div>
+              <h3>Clinical Descent: Ward 5B</h3>
+              <p class="desc">A third-person 3D inpatient ward for second-year medical students. Each lecture becomes a patient: you examine, investigate and prescribe, then follow the disease down from the bedside to the cell, and finish with a graded ward round.</p>
+              <ul>
+                <li>Lecture &rarr; case &rarr; graded ward round, in one loop</li>
+                <li>A bedside toolbar for examining, investigating and prescribing</li>
+                <li>Now being ported from the web to Unreal Engine 5</li>
+                <li><b>Design choice:</b> clinical reasoning is a sequence of decisions, so students practice it by making them, with feedback at the end of the round</li>
+              </ul>
+              <div class="actions"><span class="chip wip">Unreal Engine port in progress</span></div>
+            </div>
+          </article>
+
+          <!-- 2 Map -->
+          <article id="map" class="feature flip reveal">
+            <div class="media">
+              <div class="shot browser"><img src="assets/notochord/biochem-map.webp" alt="Biochem Block 3 Map: glycolysis, the TCA cycle, ketone bodies and fatty acid oxidation drawn inside one cell and its mitochondrion" width="1440" height="900" loading="lazy" /></div>
+            </div>
+            <div>
+              <div class="num"><i>02</i> Map <span class="lensTag">Spatial</span></div>
+              <h3>Biochem Block 3 Map</h3>
+              <p class="desc">An entire block of medical biochemistry drawn as one living cell. Every pathway sits in the compartment where it happens, so a student can trace a molecule from the gut to the mitochondrion without switching diagrams.</p>
+              <ul>
+                <li>Word color tells you what a term is; arrow color tells you which pathway</li>
+                <li>Fed and fasting states, disease overlays and regulators that act from far away</li>
+                <li>Built-in MCQs, a draw-it-yourself mode and a study mode for recall</li>
+                <li><b>Design choice:</b> metabolism is a map, not a list; students should never lose track of where a reaction happens</li>
+              </ul>
+              <div class="actions"><span class="chip">Private demo</span></div>
+            </div>
+          </article>
+
+          <!-- 3 Shorts -->
+          <article id="shorts" class="feature reveal">
+            <div class="media">
+              <div class="phones">
+                <div class="phone"><video src="assets/notochord/short-e11.mp4" poster="assets/notochord/short-e11.webp" autoplay muted loop playsinline preload="metadata" aria-label="Biochem Short 1.1, The Greasy Blob"></video></div>
+                <div class="phone"><video src="assets/notochord/short-pick-one.mp4" poster="assets/notochord/short-pick-one.webp" autoplay muted loop playsinline preload="metadata" aria-label="Pick-One Short storyboard: six patients, pick one, then dive into the lipoprotein world"></video></div>
+                <div class="phone"><img src="assets/notochord/short-e32.webp" alt="Biochem Short 3.2, Pull the Alarm" width="540" height="960" loading="lazy" /></div>
+              </div>
+            </div>
+            <div>
+              <div class="num"><i>03</i> Shorts and reels <span class="lensTag">Causal</span></div>
+              <h3>Biochem Shorts</h3>
+              <p class="desc">Vertical 3D videos that teach biochemistry the way an engineer explains a build: <em>if you</em> want this, <em>but</em> here's the problem, <em>so you</em> build this part. Narrated, captioned and grouped into systems, from the fat highway to the genome over a lifetime.</p>
+              <ul>
+                <li>Each episode follows one problem and the structure that solves it</li>
+                <li>The reel version pauses at the exact moment an answer is taught and asks the official block question</li>
+                <li>A Physiology Block 3 series is in production</li>
+                <li><b>Design choice:</b> a question asked the moment an idea lands is retrieval practice that fits in a feed students already scroll</li>
+              </ul>
+              <div class="actions">
+                <a class="btn primary" href="https://claude.ai/artifact/QmuVhLz7t8FYmdKPzwi3tB" target="_blank" rel="noopener">Try the reel <span class="arr">&rarr;</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4 Originals -->
+          <article id="films" class="feature flip reveal">
+            <div class="media media-pair">
+              <div class="shot browser"><img src="assets/notochord/originals-library.webp" alt="Notochord Originals 3D: a library of fifteen films, each retelling a familiar story with the biochemistry on top" width="960" height="600" loading="lazy" /></div>
+              <div class="shot inset"><img src="assets/notochord/originals-biology.webp" alt="A scene where the story world wipes into the biology: dietary fat as triglyceride" width="960" height="600" loading="lazy" /></div>
+            </div>
+            <div>
+              <div class="num"><i>04</i> Story films <span class="lensTag">Causal</span></div>
+              <h3>Notochord Originals 3D</h3>
+              <p class="desc">Fifteen short 3D films, each a story students already know retold in its own order with a block of biochemistry riding on top. A scan line wipes between the story world and the biology at the same spot, so every plot beat lands on a real mechanism.</p>
+              <ul>
+                <li>Organized into chapters, steps and short idea chunks</li>
+                <li>Recorded narration and a camera you can drag to look around</li>
+                <li>Covers digestion to delivery, insulin versus glucagon, DNA repair and more</li>
+                <li><b>Design choice:</b> a plot the learner already knows gives every new term a place to hang</li>
+              </ul>
+              <div class="actions"><span class="chip">Private demo</span></div>
+            </div>
+          </article>
+
+          <!-- 5 Body tours -->
+          <article id="tours" class="feature reveal">
+            <div class="media">
+              <div class="media-trio">
+                <div class="shot browser"><img src="assets/notochord/body-tour-marrow.webp" alt="MCB Block 3 body tour: a cell moving through a cut section of bone marrow" width="1440" height="900" loading="lazy" /></div>
+                <div class="col">
+                  <div class="shot"><img src="assets/notochord/body-tour-physiology.webp" alt="Physiology Block 3 body tour title screen: 15 stops, 144 objectives" width="960" height="600" loading="lazy" /></div>
+                  <div class="shot"><img src="assets/notochord/body-tour-neuro.webp" alt="Neuro Block 3 body tour title screen" width="960" height="600" loading="lazy" /></div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="num"><i>05</i> 3D body tours <span class="lensTag">Spatial</span></div>
+              <h3>Every lecture, one body</h3>
+              <p class="desc">Each course block becomes a guided tour of a single anatomical body. Every lecture is a stop at the place it happens, with the objectives read out in order and a tutor at every step.</p>
+              <ul>
+                <li>Tours for Physiology (15 stops, 144 objectives), Neuroscience, Cell Biology and Biochemistry</li>
+                <li>Socratic tutor that asks for free recall and saves your progress</li>
+                <li>Explore mode isolates and reveals individual structures in 3D</li>
+                <li><b>Design choice:</b> the tutor never lowers a score; after three tries it teaches the answer and brings it back later</li>
+              </ul>
+              <div class="actions"><span class="chip">Private demo</span></div>
+            </div>
+          </article>
+
+          <!-- 6 Sync -->
+          <article id="sync" class="feature flip reveal">
+            <div class="media">
+              <div class="sync" aria-hidden="true">
+                <div class="bar"><b>Notochord Sync</b><span>Anki add-on</span></div>
+                <div class="rows">
+                  <div class="row"><span>MSMHS Block 3::Biochemistry</span><em>synced</em></div>
+                  <div class="row"><span>MSMHS Block 3::Physiology</span><em>synced</em></div>
+                  <div class="row"><span>MSMHS Block 3::Neuroscience</span><em>synced</em></div>
+                  <div class="row pending"><span>MSMHS Block 3::Cell Biology</span><em>queued</em></div>
+                </div>
+                <div class="foot"><div style="flex:1;margin-right:24px">Importing ready cards<div class="meter"><i></i></div></div><span>no setup</span></div>
+              </div>
+            </div>
+            <div>
+              <div class="num"><i>06</i> Open source <span class="lensTag">Factual</span></div>
+              <h3>Notochord Sync</h3>
+              <p class="desc">An Anki add-on that brings Notochord's flashcards into a student's own Anki collection automatically, so students who have never touched an add-on still get every ready card in the right deck.</p>
+              <ul>
+                <li>Auto-imports finished Notochord cards into matching decks</li>
+                <li>Built for nontechnical users: install once, then it just syncs</li>
+                <li><b>Design choice:</b> meet learners inside the habit they already have instead of asking them to adopt a new app</li>
+              </ul>
+              <div class="actions"><a class="btn" href="https://github.com/Kwang316/Notochord-Sync" target="_blank" rel="noopener">View on GitHub <span class="arr">&rarr;</span></a></div>
+            </div>
+          </article>
+
+          <!-- In development -->
+          <div class="section-head reveal" style="margin:clamp(80px,11vw,140px) 0 0">
+            <div><span class="eyebrow">Beyond medicine</span><h3 style="margin-top:14px">The same engine, new subjects.</h3></div>
+            <p>If the lenses are right, they shouldn't depend on biology. These prototypes test that with a language and a mathematical subject.</p>
+          </div>
+          <div class="wip-grid reveal" style="margin-top:40px">
+            <div class="wip-card">
+              <div class="img"><img src="assets/notochord/greek.webp" alt="Notochord Greek: a daily verse of Matthew with word-by-word practice" width="1200" height="750" /></div>
+              <div class="body">
+                <span class="chip wip" style="justify-self:start">In development</span>
+                <h4>Notochord Greek</h4>
+                <p>The Notochord approach applied to Koine Greek: one verse a day, heard, parsed and translated, with every practice module built from that same verse and an AI tutor beside it.</p>
+              </div>
+            </div>
+            <div class="wip-card">
+              <div class="stats-art" aria-hidden="true">
+                <svg viewBox="0 0 320 170" fill="none">
+                  <line x1="10" y1="150" x2="310" y2="150" stroke="#e2d9ca" stroke-width="2"/>
+                  <path d="M10 150 C 70 150, 95 30, 135 30 S 200 150, 260 150" stroke="#1c1815" stroke-width="2.5"/>
+                  <path d="M60 150 C 120 150, 145 50, 185 50 S 250 150, 310 150" stroke="#8c1515" stroke-width="2.5" stroke-dasharray="5 5"/>
+                  <path d="M205 150 C 225 150, 230 118, 250 132 L 260 150 Z" fill="#8c1515" fill-opacity=".18"/>
+                  <line x1="135" y1="30" x2="135" y2="150" stroke="#1c1815" stroke-opacity=".25"/>
+                  <line x1="185" y1="50" x2="185" y2="150" stroke="#8c1515" stroke-opacity=".35"/>
+                  <text x="128" y="20" font-family="JetBrains Mono, monospace" font-size="11" fill="#6f665d">H&#8320;</text>
+                  <text x="178" y="40" font-family="JetBrains Mono, monospace" font-size="11" fill="#8c1515">H&#8321;</text>
+                  <text x="236" y="124" font-family="JetBrains Mono, monospace" font-size="10" fill="#8c1515">&alpha;</text>
+                </svg>
+              </div>
+              <div class="body">
+                <span class="chip wip" style="justify-self:start">In development</span>
+                <h4>Notochord Biostats</h4>
+                <p>Animated tutorials that play like a video, with an animation for every new term and worked walkthroughs of the course's own problems.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section alt" id="process">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">How I design</span><h2>Backward from the exam, forward from the learner.</h2></div>
+          <p>Every project follows the same loop. The details change by subject; the commitments don't.</p>
+        </div>
+        <div class="process reveal">
+          <div><b>Start from the real target</b><p>Objectives are quoted word for word and every question is traced to a source, so nothing teaches what the course won't ask.</p><span class="ex">No objective is skipped for being "too basic."</span></div>
+          <div><b>Reduce to first principles</b><p>I find the few founding ideas of a field and rebuild everything else as consequences of them.</p><span class="ex">Each mechanism is told as a problem and its fix.</span></div>
+          <div><b>Pick the lens per concept</b><p>Spatial ideas go to 3D, processes to play, mechanisms to build-style stories, details to spaced recall.</p><span class="ex">One concept can earn more than one lens.</span></div>
+          <div><b>Test it on a real learner</b><p>I study for my own exams with every tool, then change what didn't work.</p><span class="ex">A tutor that felt harsh was rewritten to reward effort; scores can only rise.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEXT -->
+    <section class="section" id="next">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Where this is going</span><h2>From my tools to everyone's.</h2></div>
+          <p>I can't build every subject alone, and I don't want to. The goal is an engine where teachers bring the curriculum and the engine brings the lenses.</p>
+        </div>
+        <div class="road reveal">
+          <div><span class="when">Now</span><b>Merge the lenses</b><p>Unify hundreds of one-off tools into a single engine with a shared learner record, spaced review and a tutor.</p></div>
+          <div><span class="when">Next</span><b>Course packs for any subject</b><p>Swap in a new curriculum, from chemistry to geography to Greek, without rebuilding the engine.</p></div>
+          <div><span class="when">Later</span><b>Templates for teachers</b><p>Teachers and student teachers gather material and shape the curriculum; students choose the art style and story world.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section alt" id="about">
+      <div class="wrap about-grid">
+        <div class="reveal">
+          <p class="eyebrow">About</p>
+          <h2 style="margin-top:16px">Medicine, taught like engineering.</h2>
+          <p class="lede">I learn by reducing a subject to its first principles and rebuilding it. Designing learning is that habit turned outward. I'm headed toward medical school and clinical informatics, and I want to spend my career where good software and good teaching meet.</p>
+        </div>
+        <dl class="facts reveal">
+          <div><dt>Now</dt><dd>Master of Medical Science, Touro University California</dd></div>
+          <div><dt>Degree</dt><dd>B.S. Neurobiology, Physiology &amp; Behavior, UC Davis</dd></div>
+          <div><dt>Building</dt><dd>Notochord, Clinical Descent, a unified learning engine</dd></div>
+          <div><dt>Certified</dt><dd>California Emergency Medical Technician</dd></div>
+          <div><dt>Make with</dt><dd>JavaScript, Three.js, Python, Unreal Engine, Blender</dd></div>
+          <div><dt>Learning science</dt><dd>Retrieval practice, spaced review, worked examples, dual coding</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="wrap reveal">
+        <p class="eyebrow">Contact</p>
+        <h2>Want to build a course pack together?</h2>
+        <div class="hero-actions">
+          <a class="btn primary" href="https://github.com/Kwang316" target="_blank" rel="noopener">Find me on GitHub <span class="arr">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Kevin Wang</span>
+      <span>Body models from BodyParts3D, The Database Center for Life Science, CC BY 4.0</span>
     </div>
-  </section>
-
-  <!-- STACK -->
-  <section id="stack" class="py-24 px-6 max-w-6xl mx-auto">
-    <p class="font-mono text-primary text-xs tracking-widest uppercase mb-2">03 / stack</p>
-    <h2 class="text-3xl font-bold text-white mb-12">Tech Stack</h2>
-    <div class="grid md:grid-cols-3 gap-8">
-      <div>
-        <h3 class="text-primary font-mono text-sm mb-4 uppercase tracking-wider">Core Tools</h3>
-        <ul class="space-y-2 text-slate-300 text-sm">
-          <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary"></span>3D Slicer 5.x</li>
-          <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary"></span>Python 3.11+</li>
-          <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary"></span>ITK / SimpleITK</li>
-          <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary"></span>VTK 9.x</li>
-          <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary"></span>MONAI 1.x</li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="text-primary font-mono text-sm mb-4 uppercase tracking-wider">Data &amp; DICOM</h3>
-        <ul class="space-y-2 text-slate-300 text-sm">
-          <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-sky-400"></span>pydicom / pynetdicom</li>
-          <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-sky-400"></span>TCIA REST API</li>
-          <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-sky-400"></span>Orthanc PACS</li>
-          <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-sky-400"></span>nibabel / NIfTI</li>
-          <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-sky-400"></span>OHIF Viewer</li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="text-primary font-mono text-sm mb-4 uppercase tracking-wider">Hosting &amp; DevOps</h3>
-        <ul class="space-y-2 text-slate-300 text-sm">
-          <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>GitHub Pages</li>
-          <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>GitHub Actions CI</li>
-          <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Docker</li>
-          <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Jupyter / nbviewer</li>
-          <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Three.js / VTK.js</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="py-24 px-6 bg-slate-900/40">
-    <div class="max-w-2xl mx-auto text-center">
-      <p class="font-mono text-primary text-xs tracking-widest uppercase mb-2">04 / contact</p>
-      <h2 class="text-3xl font-bold text-white mb-4">Get In Touch</h2>
-      <p class="text-slate-400 mb-8">Open to medical imaging engineering roles, research collaborations, and consulting.</p>
-      <div class="flex gap-4 justify-center flex-wrap">
-        <a href="mailto:your@email.com" class="bg-primary hover:bg-sky-400 text-white px-6 py-3 rounded-lg font-semibold transition">Email Me</a>
-        <a href="https://linkedin.com" target="_blank" class="border border-slate-600 hover:border-primary text-slate-300 hover:text-white px-6 py-3 rounded-lg font-semibold transition">LinkedIn</a>
-        <a href="https://github.com" target="_blank" class="border border-slate-600 hover:border-primary text-slate-300 hover:text-white px-6 py-3 rounded-lg font-semibold transition">GitHub</a>
-      </div>
-    </div>
-  </section>
-
-  <footer class="py-8 text-center text-slate-600 text-sm border-t border-slate-800">
-    <p>Built with HTML · Tailwind CSS · Three.js &nbsp;·&nbsp; Hosted on GitHub Pages</p>
   </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="js/hero.js"></script>
-  <script src="js/cards.js"></script>
+  <script>
+    // sticky nav border
+    const nav = document.getElementById('nav');
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    // reveal on scroll
+    const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => {
+      es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' }) : null;
+    document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+  </script>
 </body>
 </html>
