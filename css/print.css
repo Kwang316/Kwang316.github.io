@@ -1,0 +1,19 @@
+/* Print: a clean one-column CV-style version of the portfolio */
+@page { margin: 16mm; }
+html, body { background: #fff !important; color: #111 !important; }
+.loader, .grain, .progress, .cursor-dot, .cursor-ring, .trail, .hover-preview, .toasts, .rail, .nav, .menu,
+#spine, .spine-label, .hero-hint, .hero-stack, .marquee, .stats-sec, .kinetic, .engine-wires, .chooser, #lenses, #try,
+.index, .carousel-sec, #graph, #draw, .board, #hood, #mesh, .totop, .overlay, .tourbar, .confetti, .tiny, .cell3d, .wipe .wipe-line,
+.wipe input, .reel-q, .hero-actions, .actions .btn, .filters, video, footer .clock, footer .ticker { display: none !important; }
+html.print-summary main, html.print-summary footer { display: none !important; }
+html.print-summary #reviewer { display: block !important; position: static; background: none; backdrop-filter: none; padding: 0; }
+html.print-summary .rev-box { box-shadow: none; border: 0; width: 100%; }
+html.print-summary #reviewer .hero-actions { display: none !important; }
+.reveal, .split .ln > span, .tl { opacity: 1 !important; transform: none !important; }
+.section { padding: 10mm 0 !important; border: 0 !important; background: none !important; }
+.hero3d { min-height: 0 !important; }
+.feature, .feature.flip, .section-head, .about-grid, .hero-grid { grid-template-columns: 1fr !important; }
+.feature { break-inside: avoid; }
+.feature .media { max-width: 70%; }
+.sc { position: static !important; box-shadow: none !important; }
+a { color: #111 !important; text-decoration: none; }

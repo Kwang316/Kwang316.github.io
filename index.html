@@ -1,129 +1,322 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Kevin Wang · Learning design portfolio</title>
-  <meta name="claude:search" content="A learning design portfolio for a medical student who builds study tools. It lays out a vision for one learning engine that picks a teaching lens for each kind of knowledge, then shows the projects behind it: a 3D ward game, a biochemistry map, short videos with built-in questions, story films, 3D body tours, an Anki add-on, and early Greek and statistics prototypes. Warm paper background, cardinal red accents, serif headings." />
-  <meta name="description" content="Kevin Wang designs learning experiences: games, maps, films, 3D tours and short videos, each chosen for the kind of knowledge it teaches, and a plan to unify them into one learning engine." />
+  <meta name="claude:search" content="An interactive learning design portfolio for a medical science student who builds study tools: a 3D notochord hero, a vision for one learning engine, a live retrieval check, spaced flashcards, a draw-from-memory pad, a knowledge graph, playable project demos, a terminal, a command palette and a narrated tour." />
+  <meta name="description" content="Kevin Wang designs learning experiences: games, maps, films, 3D tours and short videos, each chosen for the kind of knowledge it teaches. This portfolio teaches itself with the same methods." />
   <meta name="theme-color" content="#f6f2ea" />
   <meta property="og:title" content="Kevin Wang · Learning design portfolio" />
-  <meta property="og:description" content="Every kind of knowledge deserves its own way to be taught. A learning design portfolio." />
+  <meta property="og:description" content="Every kind of knowledge deserves its own way to be taught. A learning design portfolio that practices what it preaches." />
   <meta property="og:image" content="assets/notochord/originals-reef.webp" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238c1515'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='700' fill='white' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E" />
+  <link id="favicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238c1515'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='700' fill='white' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..800;1,8..60,400..700&display=swap" rel="stylesheet" />
+  <script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
   <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/fx.css" />
+  <link rel="stylesheet" href="css/print.css" media="print" />
+  <script>
+    // Theme before paint (feature: remembered theme that follows the system setting)
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('kw-theme'); } catch (e) {}
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.classList.add('js');
+    })();
+  </script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Preloader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-spine"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="loader-count"><span id="loaderNum">0</span>%</div>
+    <div class="loader-word">encoding</div>
+  </div>
+
+  <!-- Global chrome -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"><span id="cursorLabel"></span></div>
+  <canvas class="trail" id="trail" aria-hidden="true"></canvas>
+  <div class="hover-preview" id="hoverPreview" aria-hidden="true"><img alt="" /></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <div class="sr-only" id="live" aria-live="polite"></div>
+
+  <nav class="rail" id="rail" aria-label="Section dots"></nav>
 
   <!-- NAV -->
   <header class="nav" id="nav">
     <div class="wrap">
-      <a class="brand" href="#top"><span class="brand-dot"></span>Kevin Wang</a>
+      <a class="brand" href="#top" data-cursor="Top"><span class="brand-dot"></span><span class="brand-name" id="brandName">Kevin Wang</span></a>
       <nav class="nav-links" aria-label="Sections">
         <a href="#vision">Vision</a>
+        <a href="#try">Try it</a>
         <a href="#work">Work</a>
         <a href="#process" class="hide-sm">Process</a>
-        <a href="#next" class="hide-sm">Next</a>
+        <a href="#hood" class="hide-sm">Under the hood</a>
         <a href="#contact">Contact</a>
       </nav>
+      <div class="nav-tools">
+        <button class="mastery" id="masteryBtn" title="Your mastery of this page" aria-label="Your mastery of this page">
+          <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" class="track"/><circle cx="18" cy="18" r="15" class="fill" id="masteryRing"/></svg>
+          <span id="masteryPct">0</span>
+        </button>
+        <button class="icon-btn" id="paletteBtn" title="Command palette (Ctrl K)" aria-label="Open command palette"><kbd>⌘K</kbd></button>
+        <button class="icon-btn" id="soundBtn" title="Sound (S)" aria-label="Toggle sound" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+        </button>
+        <button class="icon-btn" id="themeBtn" title="Theme (T)" aria-label="Toggle dark mode">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        </button>
+        <button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Open settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        </button>
+        <button class="icon-btn burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+      </div>
     </div>
   </header>
 
-  <main id="top">
+  <!-- Mobile menu -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <a href="#vision">Vision</a><a href="#try">Try it</a><a href="#work">Work</a><a href="#process">Process</a><a href="#path">Path</a><a href="#hood">Under the hood</a><a href="#contact">Contact</a>
+  </div>
+
+  <main id="main">
+    <span id="top"></span>
 
     <!-- HERO -->
-    <section class="hero">
+    <section class="hero hero3d" id="hero" data-title="Hello">
+      <canvas id="spine" aria-label="A 3D notochord. Each glowing vertebra is one project; click one to jump to it." role="img"></canvas>
+      <div class="spine-label" id="spineLabel" aria-hidden="true"></div>
       <div class="wrap hero-grid">
-        <div>
-          <p class="eyebrow">Learning design &middot; Medical education</p>
-          <h1 style="margin-top:20px">Every kind of knowledge deserves its <em>own</em> way to be taught.</h1>
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse"></span>Learning design &middot; Medical education</p>
+          <h1 style="margin-top:20px" id="heroTitle" data-scramble>Every kind of knowledge deserves its <em>own</em> way to be taught.</h1>
+          <p class="rotator" aria-live="off">Some ideas should be <span class="rot" id="rotWord">walked through</span>.</p>
           <p class="lede">I'm Kevin Wang, a medical science student who designs the tools I wish I'd had. I've built hundreds of learning experiences, from 3D body tours to story films to a clinical game, and tested every one on myself first. Now I'm working to turn them into one learning engine any teacher can use, in any subject.</p>
           <div class="hero-actions">
-            <a class="btn primary" href="#vision">Read the vision <span class="arr">&rarr;</span></a>
-            <a class="btn" href="#work">See the work</a>
-            </div>
+            <a class="btn primary magnetic" href="#vision" data-cursor="Read">Read the vision <span class="arr">&rarr;</span></a>
+            <button class="btn magnetic" id="tourBtn" data-cursor="Listen"><span class="dot-live"></span> Take the 90-second tour</button>
+            <button class="btn ghost magnetic" id="reviewerBtn" data-cursor="Skim">Reviewer summary</button>
+          </div>
           <div class="hero-meta">
             <span>Master of Medical Science, Touro University California</span>
             <span>B.S. Neurobiology, Physiology &amp; Behavior, UC Davis</span>
           </div>
         </div>
-        <div class="hero-stack reveal" aria-hidden="true">
-          <div class="shot browser s1"><img src="assets/notochord/originals-reef.webp" alt="" width="1440" height="900" /></div>
-          <div class="shot browser s2"><img src="assets/notochord/biochem-map.webp" alt="" width="1440" height="900" loading="lazy" /></div>
-          <div class="phone s3"><img src="assets/notochord/short-e41.webp" alt="" width="540" height="960" /></div>
+        <div class="hero-stack reveal" aria-hidden="true" id="heroStack">
+          <div class="shot browser s1" data-depth="18"><img src="assets/notochord/originals-reef.webp" alt="" width="1440" height="900" /></div>
+          <div class="shot browser s2" data-depth="32"><img src="assets/notochord/biochem-map.webp" alt="" width="1440" height="900" loading="lazy" /></div>
+          <div class="phone s3" data-depth="48"><img src="assets/notochord/short-e41.webp" alt="" width="540" height="960" /></div>
         </div>
+      </div>
+      <div class="hero-hint" aria-hidden="true"><span>Drag or hover the spine</span><span>Press <kbd>?</kbd> for shortcuts</span><span class="scroll-cue"><i></i></span></div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-label="Subjects I build for">
+      <div class="marquee-track" id="marquee">
+        <span>Biochemistry</span><span>Physiology</span><span>Neuroscience</span><span>Cell Biology</span><span>Histology</span><span>Biostatistics</span><span>Koine Greek</span><span>Clinical reasoning</span><span>Genetics</span><span>Immunology</span>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <section class="section stats-sec" data-title="By the numbers">
+      <div class="wrap bento">
+        <div class="cell big tilt"><b class="count" data-to="5">0</b><span>lenses, each matched to a kind of knowledge</span></div>
+        <div class="cell tilt"><b class="count" data-to="15">0</b><span>story films in Notochord Originals 3D</span></div>
+        <div class="cell tilt"><b class="count" data-to="144">0</b><span>objectives in one Physiology body tour</span></div>
+        <div class="cell tilt"><b class="count" data-to="15">0</b><span>stops on that tour, one per lecture</span></div>
+        <div class="cell wide tilt"><b class="count" data-to="105">0</b><span>interactive details on this page. <a href="#hood">See them all</a></span></div>
       </div>
     </section>
 
     <!-- VISION -->
-    <section class="section alt" id="vision">
+    <section class="section alt" id="vision" data-title="Vision">
+      <div class="kinetic" aria-hidden="true"><span>INPUT · ENCODE · RETRIEVE · STRUCTURE · FEEDBACK · </span><span>INPUT · ENCODE · RETRIEVE · STRUCTURE · FEEDBACK · </span></div>
       <div class="wrap">
         <div class="section-head reveal">
           <div>
             <span class="eyebrow">The vision</span>
-            <h2>One engine, many lenses.</h2>
+            <h2 class="split">One engine, many lenses.</h2>
           </div>
           <p>Most study tools pick one format and use it for everything: flashcards for anatomy, flashcards for reasoning, flashcards for language. I think the format should follow the knowledge. A spatial idea should be walked through in space; a process should be played; a mechanism should be built.</p>
         </div>
 
-        <div class="layers reveal" aria-label="The five layers of the learning engine">
-          <div class="layer"><span class="k">Layer 1</span><b>Input</b><span>The learner's real course: lecture slides, objectives, past exam questions, recordings.</span></div>
-          <div class="layer"><span class="k">Layer 2</span><b>Encoding lenses</b><span>A game, map, film, 3D tour or short video, chosen for the kind of knowledge.</span></div>
-          <div class="layer"><span class="k">Layer 3</span><b>Retrieval</b><span>Free recall first, then questions, asked at the moment each idea is taught.</span></div>
-          <div class="layer"><span class="k">Layer 4</span><b>Structure</b><span>Cited objectives in a knowledge graph that links ideas across subjects.</span></div>
-          <div class="layer"><span class="k">Layer 5</span><b>Feedback</b><span>Mastery per concept and spaced review; a missed idea returns through a different lens.</span></div>
+        <!-- Engine pipeline -->
+        <div class="engine reveal" id="engine">
+          <svg class="engine-wires" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 20 H1000" class="wire"/>
+            <circle r="5" class="packet"><animateMotion dur="3.2s" repeatCount="indefinite" path="M0 20 H1000"/></circle>
+            <circle r="5" class="packet b"><animateMotion dur="3.2s" begin="1.06s" repeatCount="indefinite" path="M0 20 H1000"/></circle>
+            <circle r="5" class="packet c"><animateMotion dur="3.2s" begin="2.13s" repeatCount="indefinite" path="M0 20 H1000"/></circle>
+          </svg>
+          <div class="layers" aria-label="The five layers of the learning engine">
+            <button class="layer" data-more="Slides, objectives, past questions and recordings are parsed into cited objectives. Nothing gets taught that the course won't ask."><span class="k">Layer 1</span><b>Input</b><span>The learner's real course: lecture slides, objectives, past exam questions, recordings.</span></button>
+            <button class="layer" data-more="The engine picks a game, map, film, 3D tour or short video based on whether a concept is spatial, procedural, causal, perceptual or factual."><span class="k">Layer 2</span><b>Encoding lenses</b><span>A game, map, film, 3D tour or short video, chosen for the kind of knowledge.</span></button>
+            <button class="layer" data-more="Free recall comes first, then questions, asked at the moment each idea is taught. You can feel it on this page in the Try it section."><span class="k">Layer 3</span><b>Retrieval</b><span>Free recall first, then questions, asked at the moment each idea is taught.</span></button>
+            <button class="layer" data-more="Every objective is a node in a graph, so a concept learned in biochemistry can link to the same idea in physiology. See the graph further down."><span class="k">Layer 4</span><b>Structure</b><span>Cited objectives in a knowledge graph that links ideas across subjects.</span></button>
+            <button class="layer" data-more="Mastery is tracked per concept. A missed idea returns later, and through a different lens than the one that failed."><span class="k">Layer 5</span><b>Feedback</b><span>Mastery per concept and spaced review; a missed idea returns through a different lens.</span></button>
+          </div>
+          <div class="layer-more" id="layerMore" aria-live="polite">Click a layer to open it.</div>
+        </div>
+
+        <!-- Lens chooser -->
+        <div class="chooser reveal" id="chooser">
+          <div class="chooser-q">
+            <span class="eyebrow">Try the lens picker</span>
+            <h3>What does your learner have to do?</h3>
+            <div class="chooser-btns" role="tablist">
+              <button role="tab" data-kind="spatial" aria-selected="true">Know where things are</button>
+              <button role="tab" data-kind="procedural">Carry out a sequence</button>
+              <button role="tab" data-kind="causal">Explain why</button>
+              <button role="tab" data-kind="perceptual">Recognize an image</button>
+              <button role="tab" data-kind="factual">Hold details for years</button>
+            </div>
+          </div>
+          <div class="chooser-a" id="chooserA" aria-live="polite"></div>
         </div>
 
         <div class="lens-table reveal">
           <div class="lens-row head"><span>Kind of knowledge</span><span class="q">What the learner has to do</span><span>Lens I build for it</span></div>
-          <div class="lens-row"><span class="kind">Spatial</span><span class="q">Know where things are and how they connect</span><span class="lens"><a href="#tours">3D body tours</a>, <a href="#map">maps drawn inside the cell</a></span></div>
-          <div class="lens-row"><span class="kind">Procedural</span><span class="q">Carry out a sequence and decide at each step</span><span class="lens"><a href="#game">A clinical game</a>, worked walkthroughs</span></div>
-          <div class="lens-row"><span class="kind">Causal</span><span class="q">Explain why a system is built the way it is</span><span class="lens"><a href="#shorts">Build-style short videos</a>, <a href="#films">story films</a></span></div>
-          <div class="lens-row"><span class="kind">Perceptual</span><span class="q">Recognize a structure in a real image</span><span class="lens">Image occlusion on the original lecture images</span></div>
-          <div class="lens-row"><span class="kind">Factual</span><span class="q">Hold many details for years</span><span class="lens">Spaced retrieval, synced into the learner's own <a href="#sync">Anki</a></span></div>
+          <div class="lens-row" data-kind="spatial"><span class="kind">Spatial</span><span class="q">Know where things are and how they connect</span><span class="lens"><a href="#tours">3D body tours</a>, <a href="#map">maps drawn inside the cell</a></span></div>
+          <div class="lens-row" data-kind="procedural"><span class="kind">Procedural</span><span class="q">Carry out a sequence and decide at each step</span><span class="lens"><a href="#game">A clinical game</a>, worked walkthroughs</span></div>
+          <div class="lens-row" data-kind="causal"><span class="kind">Causal</span><span class="q">Explain why a system is built the way it is</span><span class="lens"><a href="#shorts">Build-style short videos</a>, <a href="#films">story films</a></span></div>
+          <div class="lens-row" data-kind="perceptual"><span class="kind">Perceptual</span><span class="q">Recognize a structure in a real image</span><span class="lens">Image occlusion on the original lecture images</span></div>
+          <div class="lens-row" data-kind="factual"><span class="kind">Factual</span><span class="q">Hold many details for years</span><span class="lens">Spaced retrieval, synced into the learner's own <a href="#sync">Anki</a></span></div>
         </div>
 
         <p class="callout reveal">The lens is chosen by the concept, not by a learner's supposed "learning style." Learners differ in what they already know and care about, so the story, the examples and the art style are what I personalize.</p>
       </div>
     </section>
 
+    <!-- LENS MORPH -->
+    <section class="section" id="lenses" data-title="One idea, four lenses">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Show, don't tell</span><h2 class="split">One idea, four lenses.</h2></div>
+          <p>The same topic, dietary fat on its way through the body, seen through each of my lenses. Switch between them and notice what each one makes easy to see.</p>
+        </div>
+        <div class="morph reveal" id="morph">
+          <div class="morph-tabs" role="tablist">
+            <button role="tab" aria-selected="true" data-i="0"><i>01</i> Map</button>
+            <button role="tab" data-i="1"><i>02</i> Story film</button>
+            <button role="tab" data-i="2"><i>03</i> Short</button>
+            <button role="tab" data-i="3"><i>04</i> Recall card</button>
+          </div>
+          <div class="morph-stage">
+            <figure class="morph-pane on" data-i="0"><img src="assets/notochord/biochem-map.webp" alt="Biochem map: pathways drawn inside the cell" loading="lazy" /><figcaption><b>Spatial.</b> Where does it happen? Every pathway sits in its compartment.</figcaption></figure>
+            <figure class="morph-pane" data-i="1"><img src="assets/notochord/originals-biology.webp" alt="Story film: dietary fat as triglyceride" loading="lazy" /><figcaption><b>Causal, with a story.</b> A plot you already know gives the new term a place to hang.</figcaption></figure>
+            <figure class="morph-pane phoneish" data-i="2"><video src="assets/notochord/short-e11.mp4" poster="assets/notochord/short-e11.webp" muted loop playsinline preload="none"></video><figcaption><b>Causal, as a build.</b> If you want this, but here's the problem, so you build this part.</figcaption></figure>
+            <figure class="morph-pane" data-i="3">
+              <div class="mini-card" id="miniCard" tabindex="0" role="button" aria-label="Flip the card">
+                <div class="front">What lens fits a fact you need for years?</div>
+                <div class="back">Spaced retrieval, in the learner's own Anki.</div>
+              </div>
+              <figcaption><b>Factual.</b> Click the card to flip it. Details stick through spaced retrieval.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRY IT -->
+    <section class="section alt" id="try" data-title="Try it">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">This page practices what it preaches</span><h2 class="split">Don't take my word for it. Retrieve it.</h2></div>
+          <p>Three small tools built on the same learning science as my projects. Your score here can only go up, the same rule my tutors follow.</p>
+        </div>
+
+        <div class="try-grid">
+          <!-- Free recall -->
+          <div class="tool reveal" id="recall">
+            <div class="tool-head"><span class="eyebrow">1 · Free recall first</span><h3>What do you remember so far?</h3></div>
+            <p class="small">Before any hints, type what you remember about the vision. The tool checks which of the key ideas you brought back.</p>
+            <textarea id="recallText" rows="4" placeholder="e.g. the format should follow the knowledge..."></textarea>
+            <div class="recall-row"><button class="btn primary sm" id="recallCheck">Check my recall</button><span class="small muted" id="recallScore"></span></div>
+            <ul class="ideas" id="recallIdeas"></ul>
+          </div>
+
+          <!-- Retrieval check -->
+          <div class="tool reveal" id="quiz">
+            <div class="tool-head"><span class="eyebrow">2 · Retrieval check</span><h3>Three quick questions</h3></div>
+            <div class="quiz-body" id="quizBody"></div>
+            <div class="quiz-foot"><span class="small muted" id="quizProg"></span><div class="pips" id="quizPips"></div></div>
+          </div>
+
+          <!-- Spaced cards -->
+          <div class="tool reveal" id="cards">
+            <div class="tool-head"><span class="eyebrow">3 · Spaced review</span><h3>Five cards on learning science</h3></div>
+            <div class="flash" id="flash" tabindex="0" role="button" aria-label="Show the answer">
+              <div class="flash-in"><div class="f-front" id="fFront"></div><div class="f-back" id="fBack"></div></div>
+            </div>
+            <div class="grades" id="grades" hidden>
+              <button data-g="0">Again<small>1m</small></button><button data-g="1">Hard<small></small></button><button data-g="2">Good<small></small></button><button data-g="3">Easy<small></small></button>
+            </div>
+            <p class="small muted" id="flashMeta">Space or click to reveal. Then rate how well you knew it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- WORK -->
-    <section class="section" id="work">
+    <section class="section" id="work" data-title="Work">
       <div class="wrap">
         <div class="section-head reveal" style="margin-bottom:0">
           <div>
             <span class="eyebrow">The work</span>
-            <h2>Each lens, built and tested.</h2>
+            <h2 class="split">Each lens, built and tested.</h2>
           </div>
           <p>Most of these began as tools for my own medical courses, and several now live inside Notochord, the study platform I help build ("Your lecture. &infin; ways to study."). Each one starts from the professor's real objectives and ends in active recall.</p>
         </div>
 
-        <div style="margin-top:clamp(80px,11vw,140px)">
+        <!-- Index list with hover preview + filters -->
+        <div class="index reveal">
+          <div class="filters" role="toolbar" aria-label="Filter by lens">
+            <button class="on" data-f="all">All</button><button data-f="Spatial">Spatial</button><button data-f="Procedural">Procedural</button><button data-f="Causal">Causal</button><button data-f="Factual">Factual</button>
+          </div>
+          <ol class="index-list" id="indexList">
+            <li data-lens="Procedural"><a href="#game" data-img="" data-cursor="Open"><i>01</i><span>Clinical Descent: Ward 5B</span><em>Game</em></a></li>
+            <li data-lens="Spatial"><a href="#map" data-img="assets/notochord/biochem-map.webp" data-cursor="Open"><i>02</i><span>Biochem Block 3 Map</span><em>Map</em></a></li>
+            <li data-lens="Causal"><a href="#shorts" data-img="assets/notochord/short-e32.webp" data-cursor="Open"><i>03</i><span>Biochem Shorts</span><em>Shorts</em></a></li>
+            <li data-lens="Causal"><a href="#films" data-img="assets/notochord/originals-library.webp" data-cursor="Open"><i>04</i><span>Notochord Originals 3D</span><em>Films</em></a></li>
+            <li data-lens="Spatial"><a href="#tours" data-img="assets/notochord/body-tour-marrow.webp" data-cursor="Open"><i>05</i><span>Every lecture, one body</span><em>3D tours</em></a></li>
+            <li data-lens="Factual"><a href="#sync" data-img="" data-cursor="Open"><i>06</i><span>Notochord Sync</span><em>Open source</em></a></li>
+          </ol>
+        </div>
+
+        <div style="margin-top:clamp(80px,11vw,140px)" id="features">
 
           <!-- 1 Clinical Descent -->
-          <article id="game" class="feature reveal">
+          <article id="game" class="feature reveal" data-lens="Procedural">
             <div class="media">
-              <div class="cover" role="img" aria-label="Clinical Descent: Ward 5B, a 3D inpatient teaching game">
+              <div class="cover playable" id="ward" role="group" aria-label="Clinical Descent: a playable mock of the ward HUD">
                 <div class="floor"></div>
                 <div class="bed"></div>
-                <div class="monitor">
-                  <svg viewBox="0 0 120 90" fill="none" stroke="#7ff5c8" stroke-width="2"><path d="M4 56 H34 L40 40 L46 70 L54 18 L62 62 L68 56 H116" /><text x="8" y="22" fill="#7ff5c8" stroke="none" font-size="13" font-family="monospace">HR 112</text></svg>
-                </div>
+                <div class="monitor"><canvas id="ecg" width="240" height="180" aria-hidden="true"></canvas><span class="hr" id="hrNum">HR 112</span></div>
                 <div class="hud-top">
                   <div class="hud-brand"><i>&#10010;</i><div>CLINICAL DESCENT<small>WARD 5B</small></div></div>
-                  <div class="hud-phase">PHASE 2 &middot; EXAMINE</div>
+                  <div class="hud-phase" id="hudPhase">PHASE 1 &middot; HISTORY</div>
                 </div>
                 <div class="mission">
                   <div class="k">BED 3 &middot; ADMISSION</div>
-                  <div class="t">Short of breath since this morning. Find out why.</div>
-                  <div class="bar"><i></i></div>
+                  <div class="t" id="missionT">Short of breath since this morning. Find out why.</div>
+                  <div class="bar"><i id="missionBar"></i></div>
                 </div>
                 <div class="title">Ward 5B</div>
-                <div class="tools"><span>&#9673;</span><span class="on">&#9825;</span><span>&#9883;</span><span>&#9783;</span><span>&#9877;</span><span>&#9874;</span><span>&#9906;</span><span>&#9744;</span><span>&#8634;</span></div>
+                <div class="tools" id="wardTools">
+                  <button data-p="1" title="History">&#9673;</button><button data-p="2" title="Examine">&#9825;</button><button data-p="3" title="Investigate">&#9883;</button><button data-p="4" title="Prescribe">&#9877;</button><button data-p="5" title="Ward round">&#9744;</button>
+                </div>
               </div>
+              <p class="tiny muted">Interactive mock: use the toolbar to move through the loop.</p>
             </div>
             <div>
               <div class="num"><i>01</i> Game <span class="lensTag">Procedural</span></div>
@@ -140,9 +333,17 @@
           </article>
 
           <!-- 2 Map -->
-          <article id="map" class="feature flip reveal">
+          <article id="map" class="feature flip reveal" data-lens="Spatial">
             <div class="media">
-              <div class="shot browser"><img src="assets/notochord/biochem-map.webp" alt="Biochem Block 3 Map: glycolysis, the TCA cycle, ketone bodies and fatty acid oxidation drawn inside one cell and its mitochondrion" width="1440" height="900" loading="lazy" /></div>
+              <div class="shot browser hotspots" id="mapShot">
+                <img src="assets/notochord/biochem-map.webp" alt="Biochem Block 3 Map: glycolysis, the TCA cycle, ketone bodies and fatty acid oxidation drawn inside one cell and its mitochondrion" width="1440" height="900" loading="lazy" data-zoom />
+                <button class="hs" style="left:6%;top:8%" data-tip="Toolbar: switch between pathways, notes, facts, cases and lecture slides.">1</button>
+                <button class="hs" style="left:42%;top:12%" data-tip="Word color tells you what a term is: enzyme, regulator, molecule.">2</button>
+                <button class="hs" style="left:56%;top:33%" data-tip="Compartments are real: the mitochondrion is drawn around the reactions that happen inside it.">3</button>
+                <button class="hs" style="left:74%;top:64%" data-tip="Arrow color tells you which pathway a step belongs to.">4</button>
+                <button class="hs" style="left:79%;top:3%" data-tip="Fed and fasting switches change which arrows light up.">5</button>
+              </div>
+              <p class="tiny muted">Click the numbered dots to see design decisions. Click the image to zoom.</p>
             </div>
             <div>
               <div class="num"><i>02</i> Map <span class="lensTag">Spatial</span></div>
@@ -154,18 +355,26 @@
                 <li>Built-in MCQs, a draw-it-yourself mode and a study mode for recall</li>
                 <li><b>Design choice:</b> metabolism is a map, not a list; students should never lose track of where a reaction happens</li>
               </ul>
-              <div class="actions"><span class="chip">Private demo</span></div>
+              <div class="actions"><a class="btn sm" href="#draw">Try the draw-it-yourself idea &darr;</a><span class="chip">Private demo</span></div>
             </div>
           </article>
 
           <!-- 3 Shorts -->
-          <article id="shorts" class="feature reveal">
+          <article id="shorts" class="feature reveal" data-lens="Causal">
             <div class="media">
               <div class="phones">
-                <div class="phone"><video src="assets/notochord/short-e11.mp4" poster="assets/notochord/short-e11.webp" autoplay muted loop playsinline preload="metadata" aria-label="Biochem Short 1.1, The Greasy Blob"></video></div>
-                <div class="phone"><video src="assets/notochord/short-pick-one.mp4" poster="assets/notochord/short-pick-one.webp" autoplay muted loop playsinline preload="metadata" aria-label="Pick-One Short storyboard: six patients, pick one, then dive into the lipoprotein world"></video></div>
-                <div class="phone"><img src="assets/notochord/short-e32.webp" alt="Biochem Short 3.2, Pull the Alarm" width="540" height="960" loading="lazy" /></div>
+                <div class="phone reel" id="reel">
+                  <video src="assets/notochord/short-e11.mp4" poster="assets/notochord/short-e11.webp" muted loop playsinline preload="metadata" aria-label="Biochem Short 1.1, The Greasy Blob"></video>
+                  <div class="reel-q" id="reelQ" hidden>
+                    <b>Pause. Quick check.</b>
+                    <span>Which system is this episode part of?</span>
+                    <button data-ok="1">Fat highway</button><button>The membrane</button><button>Genome over a lifetime</button>
+                  </div>
+                </div>
+                <div class="phone tiltable"><video src="assets/notochord/short-pick-one.mp4" poster="assets/notochord/short-pick-one.webp" muted loop playsinline preload="metadata" aria-label="Pick-One Short storyboard: six patients, pick one, then dive into the lipoprotein world"></video></div>
+                <div class="phone tiltable"><img src="assets/notochord/short-e32.webp" alt="Biochem Short 3.2, Pull the Alarm" width="540" height="960" loading="lazy" data-zoom /></div>
               </div>
+              <p class="tiny muted">The first phone pauses itself and asks a question, the way the reel does.</p>
             </div>
             <div>
               <div class="num"><i>03</i> Shorts and reels <span class="lensTag">Causal</span></div>
@@ -178,16 +387,22 @@
                 <li><b>Design choice:</b> a question asked the moment an idea lands is retrieval practice that fits in a feed students already scroll</li>
               </ul>
               <div class="actions">
-                <a class="btn primary" href="https://claude.ai/artifact/QmuVhLz7t8FYmdKPzwi3tB" target="_blank" rel="noopener">Try the reel <span class="arr">&rarr;</span></a>
+                <a class="btn primary magnetic" href="https://claude.ai/artifact/QmuVhLz7t8FYmdKPzwi3tB" target="_blank" rel="noopener">Try the reel <span class="arr">&rarr;</span></a>
               </div>
             </div>
           </article>
 
           <!-- 4 Originals -->
-          <article id="films" class="feature flip reveal">
-            <div class="media media-pair">
-              <div class="shot browser"><img src="assets/notochord/originals-library.webp" alt="Notochord Originals 3D: a library of fifteen films, each retelling a familiar story with the biochemistry on top" width="960" height="600" loading="lazy" /></div>
-              <div class="shot inset"><img src="assets/notochord/originals-biology.webp" alt="A scene where the story world wipes into the biology: dietary fat as triglyceride" width="960" height="600" loading="lazy" /></div>
+          <article id="films" class="feature flip reveal" data-lens="Causal">
+            <div class="media">
+              <div class="wipe" id="wipe" aria-label="Drag to wipe between the story world and the biology">
+                <img src="assets/notochord/originals-biology.webp" alt="The biology: dietary fat as triglyceride" />
+                <div class="wipe-top"><img src="assets/notochord/originals-reef.webp" alt="The story world: Marlin on the reef" /></div>
+                <div class="wipe-line" id="wipeLine"><span>&#8596;</span></div>
+                <input type="range" min="0" max="100" value="55" id="wipeRange" aria-label="Scan line position" />
+                <span class="wipe-tag l">Story</span><span class="wipe-tag r">Biology</span>
+              </div>
+              <p class="tiny muted">Drag the scan line. In the films it wipes between the two worlds at the same spot.</p>
             </div>
             <div>
               <div class="num"><i>04</i> Story films <span class="lensTag">Causal</span></div>
@@ -199,19 +414,25 @@
                 <li>Covers digestion to delivery, insulin versus glucagon, DNA repair and more</li>
                 <li><b>Design choice:</b> a plot the learner already knows gives every new term a place to hang</li>
               </ul>
-              <div class="actions"><span class="chip">Private demo</span></div>
+              <div class="actions"><button class="btn sm" data-zoom-src="assets/notochord/originals-library.webp">See the film library</button><span class="chip">Private demo</span></div>
             </div>
           </article>
 
           <!-- 5 Body tours -->
-          <article id="tours" class="feature reveal">
+          <article id="tours" class="feature reveal" data-lens="Spatial">
             <div class="media">
-              <div class="media-trio">
-                <div class="shot browser"><img src="assets/notochord/body-tour-marrow.webp" alt="MCB Block 3 body tour: a cell moving through a cut section of bone marrow" width="1440" height="900" loading="lazy" /></div>
-                <div class="col">
-                  <div class="shot"><img src="assets/notochord/body-tour-physiology.webp" alt="Physiology Block 3 body tour title screen: 15 stops, 144 objectives" width="960" height="600" loading="lazy" /></div>
-                  <div class="shot"><img src="assets/notochord/body-tour-neuro.webp" alt="Neuro Block 3 body tour title screen" width="960" height="600" loading="lazy" /></div>
+              <div class="cell3d" id="cell3d">
+                <canvas id="cellCanvas" aria-label="A 3D cell you can rotate. Click an organelle to isolate it." role="img"></canvas>
+                <div class="cell-ui">
+                  <label>Explode <input type="range" id="explode" min="0" max="100" value="0" /></label>
+                  <button class="btn sm" id="isoReset">Show all</button>
                 </div>
+                <div class="cell-name" id="cellName">Drag to rotate. Click a part to isolate it.</div>
+              </div>
+              <div class="tour-thumbs">
+                <img src="assets/notochord/body-tour-marrow.webp" alt="MCB Block 3 body tour: a cell moving through a cut section of bone marrow" loading="lazy" data-zoom />
+                <img src="assets/notochord/body-tour-physiology.webp" alt="Physiology Block 3 body tour title screen: 15 stops, 144 objectives" loading="lazy" data-zoom />
+                <img src="assets/notochord/body-tour-neuro.webp" alt="Neuro Block 3 body tour title screen" loading="lazy" data-zoom />
               </div>
             </div>
             <div>
@@ -221,7 +442,7 @@
               <ul>
                 <li>Tours for Physiology (15 stops, 144 objectives), Neuroscience, Cell Biology and Biochemistry</li>
                 <li>Socratic tutor that asks for free recall and saves your progress</li>
-                <li>Explore mode isolates and reveals individual structures in 3D</li>
+                <li>Explore mode isolates and reveals individual structures in 3D, like the small cell on the left</li>
                 <li><b>Design choice:</b> the tutor never lowers a score; after three tries it teaches the answer and brings it back later</li>
               </ul>
               <div class="actions"><span class="chip">Private demo</span></div>
@@ -229,9 +450,9 @@
           </article>
 
           <!-- 6 Sync -->
-          <article id="sync" class="feature flip reveal">
+          <article id="sync" class="feature flip reveal" data-lens="Factual">
             <div class="media">
-              <div class="sync" aria-hidden="true">
+              <div class="sync" id="syncBox">
                 <div class="bar"><b>Notochord Sync</b><span>Anki add-on</span></div>
                 <div class="rows">
                   <div class="row"><span>MSMHS Block 3::Biochemistry</span><em>synced</em></div>
@@ -239,7 +460,7 @@
                   <div class="row"><span>MSMHS Block 3::Neuroscience</span><em>synced</em></div>
                   <div class="row pending"><span>MSMHS Block 3::Cell Biology</span><em>queued</em></div>
                 </div>
-                <div class="foot"><div style="flex:1;margin-right:24px">Importing ready cards<div class="meter"><i></i></div></div><span>no setup</span></div>
+                <div class="foot"><div style="flex:1;margin-right:24px">Importing ready cards<div class="meter"><i id="syncMeter"></i></div></div><button class="btn sm" id="syncBtn">Sync now</button></div>
               </div>
             </div>
             <div>
@@ -251,34 +472,34 @@
                 <li>Built for nontechnical users: install once, then it just syncs</li>
                 <li><b>Design choice:</b> meet learners inside the habit they already have instead of asking them to adopt a new app</li>
               </ul>
-              <div class="actions"><a class="btn" href="https://github.com/Kwang316/Notochord-Sync" target="_blank" rel="noopener">View on GitHub <span class="arr">&rarr;</span></a></div>
+              <div class="actions"><a class="btn magnetic" href="https://github.com/Kwang316/Notochord-Sync" target="_blank" rel="noopener">View on GitHub <span class="arr">&rarr;</span></a></div>
             </div>
           </article>
 
-          <!-- In development -->
+          <!-- Beyond medicine -->
           <div class="section-head reveal" style="margin:clamp(80px,11vw,140px) 0 0">
             <div><span class="eyebrow">Beyond medicine</span><h3 style="margin-top:14px">The same engine, new subjects.</h3></div>
             <p>If the lenses are right, they shouldn't depend on biology. These prototypes test that with a language and a mathematical subject.</p>
           </div>
           <div class="wip-grid reveal" style="margin-top:40px">
-            <div class="wip-card">
-              <div class="img"><img src="assets/notochord/greek.webp" alt="Notochord Greek: a daily verse of Matthew with word-by-word practice" width="1200" height="750" /></div>
+            <div class="wip-card tilt">
+              <div class="img"><img src="assets/notochord/greek.webp" alt="Notochord Greek: a daily verse of Matthew with word-by-word practice" width="1200" height="750" data-zoom /></div>
               <div class="body">
                 <span class="chip wip" style="justify-self:start">In development</span>
                 <h4>Notochord Greek</h4>
                 <p>The Notochord approach applied to Koine Greek: one verse a day, heard, parsed and translated, with every practice module built from that same verse and an AI tutor beside it.</p>
               </div>
             </div>
-            <div class="wip-card">
+            <div class="wip-card tilt">
               <div class="stats-art" aria-hidden="true">
-                <svg viewBox="0 0 320 170" fill="none">
-                  <line x1="10" y1="150" x2="310" y2="150" stroke="#e2d9ca" stroke-width="2"/>
-                  <path d="M10 150 C 70 150, 95 30, 135 30 S 200 150, 260 150" stroke="#1c1815" stroke-width="2.5"/>
+                <svg viewBox="0 0 320 170" fill="none" class="draw-svg">
+                  <line x1="10" y1="150" x2="310" y2="150" stroke="var(--line)" stroke-width="2"/>
+                  <path d="M10 150 C 70 150, 95 30, 135 30 S 200 150, 260 150" stroke="var(--ink)" stroke-width="2.5"/>
                   <path d="M60 150 C 120 150, 145 50, 185 50 S 250 150, 310 150" stroke="#8c1515" stroke-width="2.5" stroke-dasharray="5 5"/>
                   <path d="M205 150 C 225 150, 230 118, 250 132 L 260 150 Z" fill="#8c1515" fill-opacity=".18"/>
-                  <line x1="135" y1="30" x2="135" y2="150" stroke="#1c1815" stroke-opacity=".25"/>
+                  <line x1="135" y1="30" x2="135" y2="150" stroke="var(--ink)" stroke-opacity=".25"/>
                   <line x1="185" y1="50" x2="185" y2="150" stroke="#8c1515" stroke-opacity=".35"/>
-                  <text x="128" y="20" font-family="JetBrains Mono, monospace" font-size="11" fill="#6f665d">H&#8320;</text>
+                  <text x="128" y="20" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--muted)">H&#8320;</text>
                   <text x="178" y="40" font-family="JetBrains Mono, monospace" font-size="11" fill="#8c1515">H&#8321;</text>
                   <text x="236" y="124" font-family="JetBrains Mono, monospace" font-size="10" fill="#8c1515">&alpha;</text>
                 </svg>
@@ -290,68 +511,149 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- CAROUSEL -->
+    <section class="section alt carousel-sec" id="gallery" data-title="Gallery">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Gallery</span><h2 class="split">Spin through the screens.</h2></div>
+          <p>Drag the ring, use the arrow keys, or let it turn on its own. Click any screen to open it full size.</p>
+        </div>
+      </div>
+      <div class="ring-stage" id="ringStage" tabindex="0" aria-label="3D gallery ring. Use left and right arrow keys to rotate." data-cursor="Drag">
+        <div class="ring" id="ring"></div>
+      </div>
+    </section>
+
+    <!-- GRAPH -->
+    <section class="section" id="graph" data-title="Knowledge graph">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Layer 4, live</span><h2 class="split">How the pieces connect.</h2></div>
+          <p>Kinds of knowledge, the lenses that fit them, and the projects that use them, as a graph you can pull apart. Drag a node; hover to see its neighbors.</p>
+        </div>
+        <div class="graph-box reveal"><canvas id="graphCanvas" aria-label="A force-directed graph linking kinds of knowledge to lenses and projects" role="img"></canvas>
+          <div class="graph-legend"><span><i class="k1"></i>Kind of knowledge</span><span><i class="k2"></i>Lens</span><span><i class="k3"></i>Project</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRAW -->
+    <section class="section alt" id="draw" data-title="Draw it yourself">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Generation effect</span><h2 class="split">Draw it before you see it.</h2></div>
+          <p>The Biochem Map has a draw-it-yourself mode. Here's a tiny version: sketch the layout of a cell from memory, then lay the real map over your drawing and compare.</p>
+        </div>
+        <div class="pad reveal">
+          <div class="pad-tools">
+            <button class="sw on" data-c="#8c1515" aria-label="Red pen"></button><button class="sw" data-c="#1f5fa8" aria-label="Blue pen"></button><button class="sw" data-c="#2c7a4b" aria-label="Green pen"></button><button class="sw" data-c="ink" aria-label="Ink pen"></button>
+            <label class="small">Size <input type="range" id="penSize" min="1" max="14" value="4"></label>
+            <button class="btn sm" id="padUndo">Undo</button><button class="btn sm" id="padClear">Clear</button>
+            <label class="small reveal-ctl">Show the real map <input type="range" id="padReveal" min="0" max="100" value="0"></label>
+          </div>
+          <div class="pad-stage" data-cursor="Draw">
+            <img src="assets/notochord/biochem-map.webp" alt="" id="padImg" aria-hidden="true" />
+            <canvas id="padCanvas" aria-label="Drawing pad"></canvas>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- PROCESS -->
-    <section class="section alt" id="process">
+    <section class="section" id="process" data-title="Process">
       <div class="wrap">
         <div class="section-head reveal">
-          <div><span class="eyebrow">How I design</span><h2>Backward from the exam, forward from the learner.</h2></div>
-          <p>Every project follows the same loop. The details change by subject; the commitments don't.</p>
+          <div><span class="eyebrow">How I design</span><h2 class="split">Backward from the exam, forward from the learner.</h2></div>
+          <p>Every project follows the same loop. The details change by subject; the commitments don't. Scroll, and the steps stack like a deck.</p>
         </div>
-        <div class="process reveal">
-          <div><b>Start from the real target</b><p>Objectives are quoted word for word and every question is traced to a source, so nothing teaches what the course won't ask.</p><span class="ex">No objective is skipped for being "too basic."</span></div>
-          <div><b>Reduce to first principles</b><p>I find the few founding ideas of a field and rebuild everything else as consequences of them.</p><span class="ex">Each mechanism is told as a problem and its fix.</span></div>
-          <div><b>Pick the lens per concept</b><p>Spatial ideas go to 3D, processes to play, mechanisms to build-style stories, details to spaced recall.</p><span class="ex">One concept can earn more than one lens.</span></div>
-          <div><b>Test it on a real learner</b><p>I study for my own exams with every tool, then change what didn't work.</p><span class="ex">A tutor that felt harsh was rewritten to reward effort; scores can only rise.</span></div>
+        <div class="stack-cards">
+          <div class="sc"><span class="sc-n">01</span><b>Start from the real target</b><p>Objectives are quoted word for word and every question is traced to a source, so nothing teaches what the course won't ask.</p><span class="ex">No objective is skipped for being "too basic."</span></div>
+          <div class="sc"><span class="sc-n">02</span><b>Reduce to first principles</b><p>I find the few founding ideas of a field and rebuild everything else as consequences of them.</p><span class="ex">Each mechanism is told as a problem and its fix.</span></div>
+          <div class="sc"><span class="sc-n">03</span><b>Pick the lens per concept</b><p>Spatial ideas go to 3D, processes to play, mechanisms to build-style stories, details to spaced recall.</p><span class="ex">One concept can earn more than one lens.</span></div>
+          <div class="sc"><span class="sc-n">04</span><b>Test it on a real learner</b><p>I study for my own exams with every tool, then change what didn't work.</p><span class="ex">A tutor that felt harsh was rewritten to reward effort; scores can only rise.</span></div>
+        </div>
+
+        <div class="board reveal" id="board" aria-label="A design board of sticky notes you can drag">
+          <span class="eyebrow board-title">Design board · drag the notes</span>
+          <div class="note" style="left:4%;top:16%;--r:-4deg">Quote the objective word for word</div>
+          <div class="note y" style="left:26%;top:44%;--r:3deg">Free recall before multiple choice</div>
+          <div class="note b" style="left:48%;top:12%;--r:-2deg">One problem per episode</div>
+          <div class="note g" style="left:70%;top:40%;--r:5deg">Scores can only rise</div>
+          <div class="note" style="left:12%;top:62%;--r:2deg">Same spot, two worlds</div>
+          <div class="note y" style="left:58%;top:66%;--r:-3deg">Meet learners in Anki</div>
         </div>
       </div>
     </section>
 
-    <!-- NEXT -->
-    <section class="section" id="next">
+    <!-- PATH -->
+    <section class="section alt" id="path" data-title="Path">
       <div class="wrap">
         <div class="section-head reveal">
-          <div><span class="eyebrow">Where this is going</span><h2>From my tools to everyone's.</h2></div>
+          <div><span class="eyebrow">The path</span><h2 class="split">From my tools to everyone's.</h2></div>
           <p>I can't build every subject alone, and I don't want to. The goal is an engine where teachers bring the curriculum and the engine brings the lenses.</p>
         </div>
-        <div class="road reveal">
-          <div><span class="when">Now</span><b>Merge the lenses</b><p>Unify hundreds of one-off tools into a single engine with a shared learner record, spaced review and a tutor.</p></div>
-          <div><span class="when">Next</span><b>Course packs for any subject</b><p>Swap in a new curriculum, from chemistry to geography to Greek, without rebuilding the engine.</p></div>
-          <div><span class="when">Later</span><b>Templates for teachers</b><p>Teachers and student teachers gather material and shape the curriculum; students choose the art style and story world.</p></div>
+        <div class="timeline" id="timeline">
+          <svg class="tl-svg" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true"><path id="tlPath" d="M20 0 C 36 120, 4 240, 20 360 S 36 600, 20 720 S 4 900, 20 1000"/></svg>
+          <div class="tl"><span class="when">2026</span><b>B.S. Neurobiology, Physiology &amp; Behavior</b><p>UC Davis. Also a California Emergency Medical Technician.</p></div>
+          <div class="tl"><span class="when">Fall 2026</span><b>Master of Medical Science</b><p>Touro University California, where every tool on this page was tested on my own exams.</p></div>
+          <div class="tl"><span class="when">Now</span><b>Merge the lenses</b><p>Unify hundreds of one-off tools into a single engine with a shared learner record, spaced review and a tutor.</p></div>
+          <div class="tl"><span class="when">Next</span><b>Course packs for any subject</b><p>Swap in a new curriculum, from chemistry to geography to Greek, without rebuilding the engine.</p></div>
+          <div class="tl"><span class="when">Later</span><b>Templates for teachers</b><p>Teachers and student teachers gather material and shape the curriculum; students choose the art style and story world.</p></div>
         </div>
       </div>
     </section>
 
     <!-- ABOUT -->
-    <section class="section alt" id="about">
-      <div class="wrap about-grid">
-        <div class="reveal">
-          <p class="eyebrow">About</p>
-          <h2 style="margin-top:16px">Medicine, taught like engineering.</h2>
-          <p class="lede">I learn by reducing a subject to its first principles and rebuilding it. Designing learning is that habit turned outward. I'm headed toward medical school and clinical informatics, and I want to spend my career where good software and good teaching meet.</p>
+    <section class="section" id="about" data-title="About">
+      <div class="spot-wrap" id="spot">
+        <div class="wrap about-grid">
+          <div class="reveal">
+            <p class="eyebrow">About</p>
+            <h2 style="margin-top:16px" class="split">Medicine, taught like engineering.</h2>
+            <p class="lede">I learn by reducing a subject to its first principles and rebuilding it. Designing learning is that habit turned outward. I'm headed toward medical school and clinical informatics, and I want to spend my career where good software and good teaching meet.</p>
+          </div>
+          <dl class="facts reveal">
+            <div><dt>Now</dt><dd>Master of Medical Science, Touro University California</dd></div>
+            <div><dt>Degree</dt><dd>B.S. Neurobiology, Physiology &amp; Behavior, UC Davis</dd></div>
+            <div><dt>Building</dt><dd>Notochord, Clinical Descent, a unified learning engine</dd></div>
+            <div><dt>Certified</dt><dd>California Emergency Medical Technician</dd></div>
+            <div><dt>Make with</dt><dd>JavaScript, Three.js, Python, Unreal Engine, Blender</dd></div>
+            <div><dt>Learning science</dt><dd>Retrieval practice, spaced review, worked examples, dual coding</dd></div>
+          </dl>
         </div>
-        <dl class="facts reveal">
-          <div><dt>Now</dt><dd>Master of Medical Science, Touro University California</dd></div>
-          <div><dt>Degree</dt><dd>B.S. Neurobiology, Physiology &amp; Behavior, UC Davis</dd></div>
-          <div><dt>Building</dt><dd>Notochord, Clinical Descent, a unified learning engine</dd></div>
-          <div><dt>Certified</dt><dd>California Emergency Medical Technician</dd></div>
-          <div><dt>Make with</dt><dd>JavaScript, Three.js, Python, Unreal Engine, Blender</dd></div>
-          <div><dt>Learning science</dt><dd>Retrieval practice, spaced review, worked examples, dual coding</dd></div>
-        </dl>
+      </div>
+    </section>
+
+    <!-- UNDER THE HOOD -->
+    <section class="section alt" id="hood" data-title="Under the hood">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Under the hood</span><h2 class="split">105 details, and why each one is here.</h2></div>
+          <p>Every interaction on this page, what inspired it, and the learning idea behind it. Ones you've already found are checked. Turn on X-ray to see them labeled on the page.</p>
+        </div>
+        <div class="hood-bar reveal">
+          <button class="btn primary sm" id="xrayBtn">Turn on X-ray</button>
+          <input id="hoodSearch" type="search" placeholder="Filter the list..." aria-label="Filter the feature list" />
+          <span class="small muted" id="hoodCount"></span>
+        </div>
+        <ol class="hood-list" id="hoodList"></ol>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section class="section contact" id="contact">
+    <section class="section contact" id="contact" data-title="Contact">
+      <canvas id="mesh" aria-hidden="true"></canvas>
       <div class="wrap reveal">
         <p class="eyebrow">Contact</p>
-        <h2>Want to build a course pack together?</h2>
+        <h2 class="split">Want to build a course pack together?</h2>
         <div class="hero-actions">
-          <a class="btn primary" href="https://github.com/Kwang316" target="_blank" rel="noopener">Find me on GitHub <span class="arr">&rarr;</span></a>
+          <a class="btn primary magnetic" href="https://github.com/Kwang316" target="_blank" rel="noopener">Find me on GitHub <span class="arr">&rarr;</span></a>
+          <button class="btn magnetic" id="shareBtn">Share this portfolio</button>
+          <button class="btn ghost magnetic" id="termBtn">Open the terminal <kbd>`</kbd></button>
         </div>
       </div>
     </section>
@@ -360,20 +662,98 @@
   <footer>
     <div class="wrap">
       <span>&copy; 2026 Kevin Wang</span>
+      <span class="clock">Pacific time <b id="clock">--:--</b></span>
+      <span class="ticker">Now building: <b id="nowBuilding">a unified learning engine</b></span>
       <span>Body models from BodyParts3D, The Database Center for Life Science, CC BY 4.0</span>
     </div>
   </footer>
 
-  <script>
-    // sticky nav border
-    const nav = document.getElementById('nav');
-    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
-    addEventListener('scroll', onScroll, { passive: true }); onScroll();
-    // reveal on scroll
-    const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => {
-      es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' }) : null;
-    document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
-  </script>
+  <button class="totop" id="totop" aria-label="Back to top"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" class="track"/><circle cx="20" cy="20" r="17" class="fill" id="totopRing"/><path d="M14 22l6-6 6 6"/></svg></button>
+
+  <!-- Overlays -->
+  <div class="overlay palette" id="palette" hidden role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="pal-box">
+      <input id="palInput" placeholder="Jump to a section or run an action..." autocomplete="off" aria-label="Search commands" />
+      <ul id="palList" role="listbox"></ul>
+      <div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> run</span><span><kbd>Esc</kbd> close</span></div>
+    </div>
+  </div>
+
+  <div class="overlay terminal" id="terminal" hidden role="dialog" aria-modal="true" aria-label="Terminal">
+    <div class="term-box">
+      <div class="term-bar"><i></i><i></i><i></i><span>kevin@notochord: ~</span><button id="termClose" aria-label="Close terminal">&times;</button></div>
+      <div class="term-out" id="termOut"></div>
+      <div class="term-in"><span>&gt;</span><input id="termInput" autocomplete="off" spellcheck="false" aria-label="Terminal input" /></div>
+    </div>
+  </div>
+
+  <div class="overlay help" id="help" hidden role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <div class="help-box">
+      <h3>Keyboard shortcuts</h3>
+      <dl>
+        <div><dt><kbd>J</kbd> / <kbd>K</kbd></dt><dd>Next / previous section</dd></div>
+        <div><dt><kbd>1</kbd>–<kbd>9</kbd></dt><dd>Jump to section</dd></div>
+        <div><dt><kbd>Ctrl</kbd> <kbd>K</kbd></dt><dd>Command palette</dd></div>
+        <div><dt><kbd>`</kbd></dt><dd>Terminal</dd></div>
+        <div><dt><kbd>T</kbd></dt><dd>Light or dark</dd></div>
+        <div><dt><kbd>S</kbd></dt><dd>Sound on or off</dd></div>
+        <div><dt><kbd>X</kbd></dt><dd>X-ray mode</dd></div>
+        <div><dt><kbd>P</kbd></dt><dd>Play or pause the tour</dd></div>
+        <div><dt><kbd>R</kbd></dt><dd>Reviewer summary</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>Close anything</dd></div>
+      </dl>
+      <p class="small muted">There are a few secrets too. Try the Konami code, or type the name of the platform.</p>
+    </div>
+  </div>
+
+  <div class="overlay settings" id="settings" hidden role="dialog" aria-modal="true" aria-label="Settings">
+    <div class="set-box">
+      <h3>Make it yours</h3>
+      <label class="tog"><input type="checkbox" id="setMotion" /> <span>Reduce motion</span></label>
+      <label class="tog"><input type="checkbox" id="setCursor" checked /> <span>Custom cursor</span></label>
+      <label class="tog"><input type="checkbox" id="setTrail" /> <span>Cursor sparkle trail</span></label>
+      <label class="tog"><input type="checkbox" id="setGrain" checked /> <span>Film grain</span></label>
+      <label class="tog"><input type="checkbox" id="setContrast" /> <span>High contrast</span></label>
+      <label class="tog"><input type="checkbox" id="setReadable" /> <span>Readable spacing</span></label>
+      <label class="tog"><input type="checkbox" id="setAmbient" /> <span>Heartbeat ambience (with sound on)</span></label>
+      <div class="size-row"><span>Text size</span><button class="btn sm" id="fontDown" aria-label="Smaller text">A&minus;</button><button class="btn sm" id="fontUp" aria-label="Larger text">A+</button></div>
+      <button class="btn sm" id="modeToggle">Switch page mode</button>
+      <button class="btn primary sm" id="setClose">Done</button>
+    </div>
+  </div>
+
+  <div class="overlay reviewer" id="reviewer" hidden role="dialog" aria-modal="true" aria-label="Reviewer summary">
+    <div class="rev-box">
+      <span class="eyebrow">For reviewers · 60 seconds</span>
+      <h3>Kevin Wang, in one screen</h3>
+      <ul>
+        <li><b>Thesis:</b> the format should follow the knowledge. Spatial ideas get 3D, processes get play, mechanisms get build-style stories, details get spaced recall.</li>
+        <li><b>Built:</b> a 3D clinical ward game, a whole-block biochemistry map, narrated 3D Shorts with in-video questions, 15 story films, 3D body tours and an open-source Anki add-on.</li>
+        <li><b>Method:</b> start from the real objectives, reduce to first principles, pick a lens per concept, test on a real learner (me, for my own exams).</li>
+        <li><b>Next:</b> merge hundreds of one-off tools into one engine with course packs any teacher can fill.</li>
+        <li><b>Background:</b> Master of Medical Science at Touro University California; B.S. Neurobiology, Physiology &amp; Behavior, UC Davis; California EMT.</li>
+      </ul>
+      <div class="hero-actions"><button class="btn primary sm" id="revPrint">Save as PDF</button><button class="btn sm" id="revClose">Back to the page</button></div>
+    </div>
+  </div>
+
+  <div class="overlay lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="lb-x" id="lbClose" aria-label="Close">&times;</button>
+    <button class="lb-nav prev" id="lbPrev" aria-label="Previous image">&larr;</button>
+    <figure><img id="lbImg" alt="" /><figcaption id="lbCap"></figcaption></figure>
+    <button class="lb-nav next" id="lbNext" aria-label="Next image">&rarr;</button>
+  </div>
+
+  <div class="tourbar" id="tourbar" hidden>
+    <button id="tourPlay" aria-label="Pause tour">&#10073;&#10073;</button>
+    <div class="tour-cap" id="tourCap" aria-live="polite"></div>
+    <button id="tourNext" aria-label="Next stop">&rarr;</button>
+    <button id="tourStop" aria-label="End tour">&times;</button>
+    <i class="tour-prog" id="tourProg"></i>
+  </div>
+
+  <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
