@@ -17,13 +17,15 @@
   <script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
   <link rel="stylesheet" href="css/site.css" />
   <link rel="stylesheet" href="css/fx.css" />
+  <link rel="stylesheet" href="css/after.css" />
   <link rel="stylesheet" href="css/print.css" media="print" />
   <script>
     // Theme before paint (feature: remembered theme that follows the system setting)
     (function () {
       var t = null;
       try { t = localStorage.getItem('kw-theme'); } catch (e) {}
-      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      if (!t) t = 'dark';
+      try { if (sessionStorage.getItem('kw-arrive')) document.documentElement.classList.add('arriving'); } catch (e) {}
       document.documentElement.setAttribute('data-theme', t);
       document.documentElement.classList.add('js');
     })();
@@ -56,9 +58,11 @@
     <div class="wrap">
       <a class="brand" href="#top" data-cursor="Top"><span class="brand-dot"></span><span class="brand-name" id="brandName">Kevin Wang</span></a>
       <nav class="nav-links" aria-label="Sections">
-        <a href="#vision">Vision</a>
+        <a href="#systems">Systems</a>
+        <a href="#vision" class="hide-sm">Vision</a>
         <a href="#try">Try it</a>
         <a href="#work">Work</a>
+        <a href="#catalog">Catalog</a>
         <a href="#process" class="hide-sm">Process</a>
         <a href="#hood" class="hide-sm">Under the hood</a>
         <a href="#contact">Contact</a>
@@ -123,7 +127,7 @@
     <!-- MARQUEE -->
     <div class="marquee" aria-label="Subjects I build for">
       <div class="marquee-track" id="marquee">
-        <span>Biochemistry</span><span>Physiology</span><span>Neuroscience</span><span>Cell Biology</span><span>Histology</span><span>Biostatistics</span><span>Koine Greek</span><span>Clinical reasoning</span><span>Genetics</span><span>Immunology</span>
+        <span>Biochemistry</span><span>Physiology</span><span>Neuroscience</span><span>Cell Biology</span><span>Histology</span><span>Biostatistics</span><span>Homeric Greek</span><span>Clinical reasoning</span><span>Genetics</span><span>Immunology</span>
       </div>
     </div>
 
@@ -134,7 +138,23 @@
         <div class="cell tilt"><b class="count" data-to="15">0</b><span>story films in Notochord Originals 3D</span></div>
         <div class="cell tilt"><b class="count" data-to="144">0</b><span>objectives in one Physiology body tour</span></div>
         <div class="cell tilt"><b class="count" data-to="15">0</b><span>stops on that tour, one per lecture</span></div>
-        <div class="cell wide tilt"><b class="count" data-to="105">0</b><span>interactive details on this page. <a href="#hood">See them all</a></span></div>
+        <div class="cell wide tilt"><b class="count" data-to="120">0</b><span>interactive details on this page. <a href="#hood">See them all</a></span></div>
+      </div>
+    </section>
+
+    <!-- SYSTEMS: one signature modality per organ system -->
+    <section class="section systems" id="systems" data-title="Systems">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Ten systems, ten ways in</span><h2 class="split">Every organ system got its own modality.</h2></div>
+          <p>Anatomy wants space, metabolism wants a story, physiology wants something you can run. So each system I studied this year got a format of its own. The previews below are drawn live in code, so no course slides or questions appear anywhere on this page.</p>
+        </div>
+      </div>
+      <div class="sys-pin" id="sysPin">
+        <div class="sys-stick">
+          <div class="sys-track" id="sysTrack"></div>
+          <div class="sys-hud"><div class="sys-progress"><i id="sysBar"></i></div><nav class="sys-dots" id="sysDots" aria-label="Systems"></nav></div>
+        </div>
       </div>
     </section>
 
@@ -483,11 +503,11 @@
           </div>
           <div class="wip-grid reveal" style="margin-top:40px">
             <div class="wip-card tilt">
-              <div class="img"><img src="assets/notochord/greek.webp" alt="Notochord Greek: a daily verse of Matthew with word-by-word practice" width="1200" height="750" data-zoom /></div>
+              <div class="img"><img src="assets/notochord/greek.webp" alt="Notochord Homer: two lines of the Odyssey a day with word-by-word practice" width="1200" height="750" data-zoom /></div>
               <div class="body">
                 <span class="chip wip" style="justify-self:start">In development</span>
-                <h4>Notochord Greek</h4>
-                <p>The Notochord approach applied to Koine Greek: one verse a day, heard, parsed and translated, with every practice module built from that same verse and an AI tutor beside it.</p>
+                <h4>Notochord Homer</h4>
+                <p>The Notochord approach applied to Homeric Greek: a line or two of the Odyssey a day, heard in meter, parsed and translated, with every practice module built from those same lines and an AI tutor beside it.</p>
               </div>
             </div>
             <div class="wip-card tilt">
@@ -512,6 +532,23 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- CATALOG: every piece -->
+    <section class="section alt catalog" id="catalog" data-title="Catalog">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Body of work</span><h2 class="split">Everything, on one table.</h2></div>
+          <p>Every teaching piece I have made, sorted by the system it teaches and the kind of tool it is. Filter by either, or search. Course questions, slides and faculty material stay private; these cards show what was designed.</p>
+        </div>
+        <div class="cat-bar">
+          <div class="cat-chips" id="catSys" role="group" aria-label="Filter by system"></div>
+          <div class="cat-chips small" id="catKind" role="group" aria-label="Filter by kind"></div>
+          <div class="cat-search"><input id="catQ" type="search" placeholder="Search titles" aria-label="Search the catalog" /><span id="catCount"></span></div>
+        </div>
+        <div class="cat-grid" id="catGrid"></div>
+        <button class="btn cat-more" id="catMore">Show all</button>
       </div>
     </section>
 
@@ -628,11 +665,51 @@
       </div>
     </section>
 
+    <!-- INFLUENCES -->
+    <section class="section influences" id="influences" data-title="Influences">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Studied before building</span><h2 class="split">The sites this one learned from.</h2></div>
+          <p>Before rebuilding this portfolio I studied award-winning immersive sites, transition techniques and science-visualization projects. Here is each one and the single idea I took from it.</p>
+        </div>
+        <div class="inf-grid">
+          <a class="inf" href="https://www.awwwards.com/sites/igloo-inc" target="_blank" rel="noopener"><span class="inf-n">01</span><b>Igloo Inc</b><small>Awwwards Site of the Year 2024</small><p>One continuous camera with scroll as the only control: the spine of the holographic tour.</p><i aria-hidden="true">↗</i></a>
+          <a class="inf" href="https://awwwards.com/igloo-inc-case-study.html" target="_blank" rel="noopener"><span class="inf-n">02</span><b>Igloo Inc case study</b><small>Abeto and Bureaux</small><p>Custom tools for every effect instead of a template; the anatomy pipeline came from that habit.</p><i aria-hidden="true">↗</i></a>
+          <a class="inf" href="https://awwwards.com/sites/lusion-v3" target="_blank" rel="noopener"><span class="inf-n">03</span><b>Lusion v3</b><small>Awwwards Site of the Year 2023</small><p>The site itself is the proof of craft; the reactive cursor and the hidden details.</p><i aria-hidden="true">↗</i></a>
+          <a class="inf" href="https://www.designrush.com/best-designs/websites/oryzo-website-design" target="_blank" rel="noopener"><span class="inf-n">04</span><b>Oryzo by Lusion</b><small>DesignRush feature</small><p>Film grain, light leaks and one unbroken experience instead of pages.</p><i aria-hidden="true">↗</i></a>
+          <a class="inf" href="https://www.awwwards.com/du-haihang/collections/webgl-animations/" target="_blank" rel="noopener"><span class="inf-n">05</span><b>WebGL Animations collection</b><small>KPR, Coastal World, Sculpting Harmony and more</small><p>A reference shelf of award-winning WebGL motion.</p><i aria-hidden="true">↗</i></a>
+          <a class="inf" href="https://www.awwwards.com/inspiration_search/winner_category_portfolio/" target="_blank" rel="noopener"><span class="inf-n">06</span><b>Award-winning portfolios</b><small>Bruno Simon, Elliott Mangham, Olha Lazarieva and more</small><p>How personal portfolios earn Portfolio Honors: play first, then the work.</p><i aria-hidden="true">↗</i></a>
+          <a class="inf" href="https://www.awwwards.com/sites/oceanx-2025" target="_blank" rel="noopener"><span class="inf-n">07</span><b>OceanX 2025</b><small>Unseen</small><p>A whole year as one immersive timeline: the model for the path section.</p><i aria-hidden="true">↗</i></a>
+          <a class="inf" href="https://www.awwwards.com/sites/timeless" target="_blank" rel="noopener"><span class="inf-n">08</span><b>Timeless</b><small>Honorable Mention, Oct 2025</small><p>Premium restraint inside an immersive WebGL scene.</p><i aria-hidden="true">↗</i></a>
+          <a class="inf" href="https://tympanus.net/codrops/2026/06/30/building-persistent-page-transitions-with-webgpu-and-vanilla-/" target="_blank" rel="noopener"><span class="inf-n">09</span><b>Persistent page transitions</b><small>Codrops, WebGPU and vanilla JS</small><p>One canvas that never pops between views: why every switch here is covered by a shader.</p><i aria-hidden="true">↗</i></a>
+          <a class="inf" href="https://tympanus.net/codrops/2026/03/18/building-seamless-3d-transitions-with-webflow-gsap-and-three-js/" target="_blank" rel="noopener"><span class="inf-n">10</span><b>Seamless 3D transitions</b><small>Codrops, GSAP and Three.js</small><p>Keep the WebGL scene alive while the page around it changes.</p><i aria-hidden="true">↗</i></a>
+          <a class="inf" href="https://tympanus.net/codrops/2026/02/02/building-a-scroll-revealed-webgl-gallery-with-gsap-three-js-astro-and-barba-js/" target="_blank" rel="noopener"><span class="inf-n">11</span><b>Scroll-revealed WebGL gallery</b><small>Codrops</small><p>Shader reveals timed to scroll position.</p><i aria-hidden="true">↗</i></a>
+          <a class="inf" href="https://tympanus.net/codrops/hub/2025-demo-highlights/" target="_blank" rel="noopener"><span class="inf-n">12</span><b>2025 demo highlights</b><small>Codrops</small><p>Infinite layered parallax grids, dithered backgrounds and 3D type on scroll.</p><i aria-hidden="true">↗</i></a>
+          <a class="inf" href="https://tympanus.net/codrops/demos/?author=akella" target="_blank" rel="noopener"><span class="inf-n">13</span><b>WebGL image transitions</b><small>Yuri Artiukh on Codrops</small><p>Noise-driven dissolves: the root of the synapse and mitosis transitions.</p><i aria-hidden="true">↗</i></a>
+          <a class="inf" href="https://www.Github.com/codrops/PageTransitions" target="_blank" rel="noopener"><span class="inf-n">14</span><b>Page transitions collection</b><small>Codrops on GitHub</small><p>The classic catalogue of CSS page transitions.</p><i aria-hidden="true">↗</i></a>
+          <a class="inf" href="https://www.awwwards.com/inspiration/page-transition-diego-sevilla-portfolio-2025" target="_blank" rel="noopener"><span class="inf-n">15</span><b>Page transition</b><small>Diego Sevilla, Portfolio 2025</small><p>A logo-led navigation transition.</p><i aria-hidden="true">↗</i></a>
+          <a class="inf" href="https://www.awwwards.com/inspiration/page-transitions-dave-holloway-portfolio" target="_blank" rel="noopener"><span class="inf-n">16</span><b>Page transitions</b><small>Dave Holloway</small><p>Seamless reveals built on the View Transitions API.</p><i aria-hidden="true">↗</i></a>
+          <a class="inf" href="https://www.awwwards.com/inspiration/page-transition-sav1n-portfolio" target="_blank" rel="noopener"><span class="inf-n">17</span><b>Page transition</b><small>SAV1N portfolio</small><p>Immersive scale transitions between sections.</p><i aria-hidden="true">↗</i></a>
+          <a class="inf" href="https://www.awwwards.com/inspiration/transitions-state-of-ai-2025" target="_blank" rel="noopener"><span class="inf-n">18</span><b>Transitions</b><small>State of AI 2025 by Vention</small><p>Mask wipes on scroll paired with deep parallax.</p><i aria-hidden="true">↗</i></a>
+          <a class="inf" href="https://www.awwwards.com/inspiration/webgl-transition-ronin161-2" target="_blank" rel="noopener"><span class="inf-n">19</span><b>WebGL transition</b><small>Ronin161</small><p>Split, shader-driven transitions.</p><i aria-hidden="true">↗</i></a>
+          <a class="inf" href="https://colorlib.com/wp/parallax-scrolling-websites/" target="_blank" rel="noopener"><span class="inf-n">20</span><b>Best parallax websites</b><small>Colorlib, 2026</small><p>Firewatch and Cyclemon: how many layers a scrolling story needs.</p><i aria-hidden="true">↗</i></a>
+          <a class="inf" href="https://tech.yahoo.com/apps/articles/18-beautiful-parallax-scrolling-websites-163445441.html" target="_blank" rel="noopener"><span class="inf-n">21</span><b>Parallax roundup</b><small>Creative Bloq</small><p>Parallax as narrative, as in PORSCHEvolution.</p><i aria-hidden="true">↗</i></a>
+          <a class="inf" href="https://discourse.threejs.org/t/from-bloodstream-to-molecule-an-interactive-t-dm1-explanation-in-three-js/94316" target="_blank" rel="noopener"><span class="inf-n">22</span><b>From bloodstream to molecule</b><small>Three.js forum</small><p>Anatomy to tissue to cell to molecule, kept understandable at every scale.</p><i aria-hidden="true">↗</i></a>
+          <a class="inf" href="https://contra.com/p/ZbPLOOYP-afara-a-drug-makers-site-you-scroll-into-a-cell" target="_blank" rel="noopener"><span class="inf-n">23</span><b>Afara</b><small>David Akintade</small><p>A site you scroll into a living cell.</p><i aria-hidden="true">↗</i></a>
+          <a class="inf" href="https://contra.com/p/EqNFkkFm-anatomy-atelier-3-d-anatomy-learning-in-the-browser" target="_blank" rel="noopener"><span class="inf-n">24</span><b>Anatomy Atelier</b><small>Omoniyi Daniel</small><p>Organs presented as a gallery, not a textbook.</p><i aria-hidden="true">↗</i></a>
+          <a class="inf" href="https://www.popsci.com/health/human-organ-atlas/" target="_blank" rel="noopener"><span class="inf-n">25</span><b>Human Organ Atlas</b><small>ESRF and UCL</small><p>Real organ scans you travel through and section.</p><i aria-hidden="true">↗</i></a>
+          <a class="inf" href="https://developer.apple.com/news/?id=7qd3hzay" target="_blank" rel="noopener"><span class="inf-n">26</span><b>CellWalk</b><small>Apple Design Award finalist 2025</small><p>A biology textbook come to life, inspired by Goodsell.</p><i aria-hidden="true">↗</i></a>
+          <a class="inf" href="https://elifesciences.org/articles/64047" target="_blank" rel="noopener"><span class="inf-n">27</span><b>Nanoscape</b><small>eLife, 2021</small><p>A data-driven, walkable cell surface built for students.</p><i aria-hidden="true">↗</i></a>
+          <a class="inf" href="https://www.framer.com/blog/portfolio-website-examples/" target="_blank" rel="noopener"><span class="inf-n">28</span><b>Portfolio examples</b><small>Framer</small><p>What a portfolio must make fast: the work, the person, the way to reach them.</p><i aria-hidden="true">↗</i></a>
+        </div>
+      </div>
+    </section>
+
     <!-- UNDER THE HOOD -->
     <section class="section alt" id="hood" data-title="Under the hood">
       <div class="wrap">
         <div class="section-head reveal">
-          <div><span class="eyebrow">Under the hood</span><h2 class="split">105 details, and why each one is here.</h2></div>
+          <div><span class="eyebrow">Under the hood</span><h2 class="split">120 details, and why each one is here.</h2></div>
           <p>Every interaction on this page, what inspired it, and the learning idea behind it. Ones you've already found are checked. Turn on X-ray to see them labeled on the page.</p>
         </div>
         <div class="hood-bar reveal">

@@ -218,12 +218,12 @@ export function initGraph() {
   const c = $('#graphCanvas'), g = c.getContext('2d');
   const K = ['Spatial', 'Procedural', 'Causal', 'Perceptual', 'Factual'];
   const L = ['3D body tour', 'Cell map', 'Clinical game', 'Worked walkthrough', 'Build-style Short', 'Story film', 'Image occlusion', 'Spaced retrieval', 'Free recall'];
-  const P = ['Clinical Descent', 'Biochem Map', 'Biochem Shorts', 'Originals 3D', 'Body tours', 'Notochord Sync', 'Notochord Greek', 'Notochord Biostats'];
+  const P = ['Clinical Descent', 'Biochem Map', 'Biochem Shorts', 'Originals 3D', 'Body tours', 'Notochord Sync', 'Notochord Homer', 'Notochord Biostats'];
   const nodes = [...K.map(n => ({ n, t: 1 })), ...L.map(n => ({ n, t: 2 })), ...P.map(n => ({ n, t: 3 }))];
   const id = n => nodes.findIndex(x => x.n === n);
   const E = [['Spatial', '3D body tour'], ['Spatial', 'Cell map'], ['Procedural', 'Clinical game'], ['Procedural', 'Worked walkthrough'], ['Causal', 'Build-style Short'], ['Causal', 'Story film'], ['Perceptual', 'Image occlusion'], ['Factual', 'Spaced retrieval'], ['Factual', 'Free recall'],
     ['Clinical game', 'Clinical Descent'], ['Cell map', 'Biochem Map'], ['Free recall', 'Biochem Map'], ['Build-style Short', 'Biochem Shorts'], ['Story film', 'Originals 3D'], ['3D body tour', 'Body tours'], ['Free recall', 'Body tours'], ['Spaced retrieval', 'Notochord Sync'],
-    ['Free recall', 'Notochord Greek'], ['Spaced retrieval', 'Notochord Greek'], ['Worked walkthrough', 'Notochord Biostats'], ['Build-style Short', 'Notochord Biostats']].map(([a, b]) => [id(a), id(b)]);
+    ['Free recall', 'Notochord Homer'], ['Spaced retrieval', 'Notochord Homer'], ['Worked walkthrough', 'Notochord Biostats'], ['Build-style Short', 'Notochord Biostats']].map(([a, b]) => [id(a), id(b)]);
   let W = 0, H = 0;
   function fit() { const r = c.getBoundingClientRect(); W = r.width; H = r.height; c.width = W * devicePixelRatio; c.height = H * devicePixelRatio; g.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); }
   new ResizeObserver(fit).observe(c); fit();

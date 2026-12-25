@@ -315,7 +315,7 @@ export function initRing() {
   const ring = $('#ring'), stage = $('#ringStage');
   const shots = [
     ['assets/notochord/originals-reef.webp', 'Originals 3D: the reef'], ['assets/notochord/biochem-map.webp', 'Biochem Block 3 Map'], ['assets/notochord/body-tour-marrow.webp', 'Body tour: bone marrow'],
-    ['assets/notochord/greek.webp', 'Notochord Greek'], ['assets/notochord/originals-library.webp', 'Originals library'], ['assets/notochord/originals-biology.webp', 'Originals: the biology'],
+    ['assets/notochord/greek.webp', 'Notochord Homer'], ['assets/notochord/originals-library.webp', 'Originals library'], ['assets/notochord/originals-biology.webp', 'Originals: the biology'],
     ['assets/notochord/body-tour-physiology.webp', 'Physiology body tour'], ['assets/notochord/body-tour-neuro.webp', 'Neuro body tour']
   ];
   const n = shots.length, R = innerWidth < 760 ? 300 : 430;
@@ -375,7 +375,7 @@ export function initAmbience() {
   const clock = $('#clock');
   const tick = () => { clock.textContent = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit', timeZone: 'America/Los_Angeles' }).format(new Date()); };
   tick(); setInterval(tick, 1000); discover('clock', true);
-  const items = ['a unified learning engine', 'Clinical Descent in Unreal Engine 5', 'a Physiology Block 3 Shorts series', 'Notochord Greek', 'Notochord Biostats'];
+  const items = ['a unified learning engine', 'Clinical Descent in Unreal Engine 5', 'a Physiology Block 3 Shorts series', 'Notochord Homer', 'Notochord Biostats'];
   let i = 0; const nb = $('#nowBuilding');
   setInterval(() => { nb.style.opacity = 0; setTimeout(() => { i = (i + 1) % items.length; nb.textContent = items[i]; nb.style.opacity = 1; discover('ticker', true); }, 300); }, 3200);
 }

@@ -12,7 +12,7 @@ overlays.forEach(id => { const el = $('#' + id); el && el.addEventListener('clic
 /* ---------- Theme with circular reveal ---------- */
 export function toggleTheme(e) {
   const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  const apply = () => { document.documentElement.setAttribute('data-theme', next); store.set('theme', next); try { localStorage.setItem('kw-theme', next); } catch (er) {} $('meta[name=theme-color]').content = next === 'dark' ? '#14110f' : '#f6f2ea'; document.dispatchEvent(new Event('themechange')); };
+  const apply = () => { document.documentElement.setAttribute('data-theme', next); store.set('theme', next); try { localStorage.setItem('kw-theme', next); } catch (er) {} $('meta[name=theme-color]').content = next === 'dark' ? '#0d0607' : '#f6f2ea'; document.dispatchEvent(new Event('themechange')); };
   const b = $('#themeBtn').getBoundingClientRect(); const x = e?.clientX || b.left + b.width / 2, y = e?.clientY || b.top + b.height / 2;
   if (document.startViewTransition && !prefs.reduce) {
     const t = document.startViewTransition(apply);

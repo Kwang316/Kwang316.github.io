@@ -111,5 +111,14 @@ export const FEATURES = [
   ['menu', 'An animated full-screen menu on phones', 'Mobile studio sites', 'Big targets for thumbs', '#burgerBtn', null],
   ['confetti', 'Confetti when you finish a check', 'Josh Comeau\'s celebrations', 'Celebrate effort', '#confetti', '#quiz'],
   ['skip', 'A skip link and visible focus rings', 'Accessibility guidelines', 'Keyboard users come first too', '.skip', null],
-  ['xray', 'X-ray mode labels every feature on the page', 'Browser dev tools', 'Show the work behind the work', '#xrayBtn', 'xray']
+  ['xray', 'X-ray mode labels every feature on the page', 'Browser dev tools', 'Show the work behind the work', '#xrayBtn', 'xray'],
+  ['transit', 'Four shader transitions borrowed from biology: a synapse, mitosis, a scan and an iris', 'Codrops persistent page transitions and Ronin161', 'Never let the page pop; every change of view is covered and explained', 'canvas.transit', '#systems'],
+  ['systems', 'A pinned, horizontally scrolling run of the ten organ systems, one modality each', 'Igloo Inc and the State of AI 2025 transitions', 'The format follows the knowledge, so each system shows its own', '#systems', '#systems'],
+  ['modalityDemos', 'Fourteen live previews drawn in code, with no course content in them', 'Generative motion studios', 'Show how each tool works without exposing a professor\'s slides', '.sys-stage', '#systems'],
+  ['layered', 'Layered parallax inside every system panel: outline title, copy and stage drift at different speeds', 'Firewatch and Cyclemon', 'Depth makes a flat screen feel like a place', '.sys-ghost', '#systems'],
+  ['catalog', 'Every piece of work on one filterable, searchable table that re-lays out with FLIP', 'Palmer\'s draggable product grid', 'Breadth, shown rather than claimed', '#catalog', '#catalog'],
+  ['ghosts', 'Giant outlined section titles that drift behind the page and lean with scroll speed', 'Editorial parallax heroes', 'Motion with inertia feels physical', '.ghost', '#vision'],
+  ['scanIn', 'Each section arrives with a scan line and a decrypting eyebrow', 'The holographic HUD of the tour', 'One visual language across both views', '.section.entered', '#process'],
+  ['spotlight', 'The Body of work opens on each system\'s signature modality, playing live', 'Lusion\'s project pages', 'Lead with the most characteristic piece', '#hAtlasBtn', null],
+  ['influences', 'A credited list of the sites studied before building this one', 'Design case studies', 'Show where ideas came from', '#influences', '#influences']
 ];

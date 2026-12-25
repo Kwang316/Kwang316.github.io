@@ -4,6 +4,7 @@ import { FEATURES } from './features.js';
 import * as UI from './ui.js';
 import * as L from './learn.js';
 import * as T from './tools.js';
+import * as A from './after.js';
 
 const safe = (name, fn) => { try { fn(); } catch (e) { console.warn('[' + name + ']', e); } };
 
@@ -66,7 +67,10 @@ function filmWanted() {
   try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; }
 }
 const FILM = filmWanted();
-const setMode = m => { store.set('mode', m); location.hash = ''; scrollTo(0, 0); location.reload(); };
+const setModeNow = m => { store.set('mode', m); location.hash = ''; scrollTo(0, 0); location.reload(); };
+let lastPointer = null; addEventListener('pointerdown', e => { lastPointer = e; window.__lastPointer = e; }, true);
+const setMode = m => { try { A.switchMode(m, v => store.set('mode', v), lastPointer); } catch (e) { setModeNow(m); } };
+safe('arrive', A.arrive);
 if (FILM) document.documentElement.classList.add('film');
 safe('modeBtn', () => { const b = document.createElement('button'); b.className = 'icon-btn mode-btn'; b.id = 'classicBtn'; b.textContent = FILM ? 'Full portfolio' : 'Watch the film'; b.title = FILM ? 'Read everything on a classic page' : 'Watch the portfolio as a cinematic tour'; b.onclick = () => { discover('classic'); setMode(FILM ? 'classic' : 'film'); }; $('.nav-tools').prepend(b); });
 document.addEventListener('film-classic', () => setMode('classic'));
@@ -111,6 +115,7 @@ ambient(prefs.ambient);
 
 // 3D last, after the loader, so first paint is fast
 UI.initLoader(() => {
-  if (FILM) import('./holo.js').then(F => F.initHolo()).then(ok => { if (ok === false) setMode('classic'); }).catch(e => { console.warn('film unavailable', e); });
+  if (FILM) { safe('filmExtras', A.initFilmExtras); import('./holo.js').then(F => F.initHolo()).then(ok => { if (ok === false) setModeNow('classic'); }).catch(e => { console.warn('film unavailable', e); }); }
+  else A.initClassicExtras().catch(e => console.warn('extras', e));
   import('./scene.js').then(S => { if (!FILM) safe('spine', S.initSpine); safe('cell', S.initCell); }).catch(e => console.warn('3D unavailable', e));
 });
