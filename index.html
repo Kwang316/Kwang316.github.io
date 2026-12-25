@@ -318,25 +318,14 @@
           <!-- 1 Clinical Descent -->
           <article id="game" class="feature reveal" data-lens="Procedural">
             <div class="media">
-              <div class="cover playable" id="ward" role="group" aria-label="Clinical Descent: a playable mock of the ward HUD">
-                <div class="floor"></div>
-                <div class="bed"></div>
-                <div class="monitor"><canvas id="ecg" width="240" height="180" aria-hidden="true"></canvas><span class="hr" id="hrNum">HR 112</span></div>
-                <div class="hud-top">
-                  <div class="hud-brand"><i>&#10010;</i><div>CLINICAL DESCENT<small>WARD 5B</small></div></div>
-                  <div class="hud-phase" id="hudPhase">PHASE 1 &middot; HISTORY</div>
-                </div>
-                <div class="mission">
-                  <div class="k">BED 3 &middot; ADMISSION</div>
-                  <div class="t" id="missionT">Short of breath since this morning. Find out why.</div>
-                  <div class="bar"><i id="missionBar"></i></div>
-                </div>
-                <div class="title">Ward 5B</div>
-                <div class="tools" id="wardTools">
-                  <button data-p="1" title="History">&#9673;</button><button data-p="2" title="Examine">&#9825;</button><button data-p="3" title="Investigate">&#9883;</button><button data-p="4" title="Prescribe">&#9877;</button><button data-p="5" title="Ward round">&#9744;</button>
-                </div>
+              <div class="ward-player" id="ward" role="region" aria-label="Clinical Descent gameplay videos">
+                <div class="wp-stage" id="wpStage"></div>
               </div>
-              <p class="tiny muted">Interactive mock: use the toolbar to move through the loop.</p>
+              <div class="wp-list" id="wpList" role="group" aria-label="Choose a gameplay video">
+                <button type="button" class="on" aria-pressed="true" data-yt="ruX8nmUzeog" data-poster="assets/notochord/ward5b-history.webp" data-title="Chart, history and exam"><img src="assets/notochord/ward5b-history.webp" alt="" width="897" height="498" loading="lazy" /><span><b>Chart, history and exam</b><i>Gameplay &middot; 5:01</i></span></button>
+                <button type="button" aria-pressed="false" data-yt="I86RdfV43ks" data-poster="assets/notochord/ward5b-exam.webp" data-title="Exam, orders and H&amp;P"><img src="assets/notochord/ward5b-exam.webp" alt="" width="1062" height="539" loading="lazy" /><span><b>Exam, orders and H&amp;P</b><i>Gameplay &middot; 6:14</i></span></button>
+              </div>
+              <p class="tiny muted">Recorded in the Unreal Engine build. The patient is fictional.</p>
             </div>
             <div>
               <div class="num"><i>01</i> Game <span class="lensTag">Procedural</span></div>
@@ -344,11 +333,11 @@
               <p class="desc">A third-person 3D inpatient ward for second-year medical students. Each lecture becomes a patient: you examine, investigate and prescribe, then follow the disease down from the bedside to the cell, and finish with a graded ward round.</p>
               <ul>
                 <li>Lecture &rarr; case &rarr; graded ward round, in one loop</li>
-                <li>A bedside toolbar for examining, investigating and prescribing</li>
-                <li>Now being ported from the web to Unreal Engine 5</li>
+                <li>Read the chart, take the history in your own words, examine at the bedside, place orders and write the H&amp;P</li>
+                <li>Rebuilt from the web version in Unreal Engine 5; the videos show that build</li>
                 <li><b>Design choice:</b> clinical reasoning is a sequence of decisions, so students practice it by making them, with feedback at the end of the round</li>
               </ul>
-              <div class="actions"><span class="chip wip">Unreal Engine port in progress</span></div>
+              <div class="actions"><a class="btn sm" href="https://www.youtube.com/watch?v=ruX8nmUzeog" target="_blank" rel="noopener">Watch on YouTube &rarr;</a><span class="chip wip">Unreal Engine build in progress</span></div>
             </div>
           </article>
 

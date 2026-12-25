@@ -214,52 +214,27 @@ export function initLightbox() {
   return { open };
 }
 
-/* ---------- Ward: playable loop + live ECG ---------- */
+/* ---------- Ward 5B: Unreal gameplay videos (YouTube loads only after a click) ---------- */
 export function initWard() {
-  const steps = [
-    ['PHASE 1 · HISTORY', 'Short of breath since this morning. Find out why.'],
-    ['PHASE 2 · EXAMINE', 'Use the bedside tools to examine the patient.'],
-    ['PHASE 3 · INVESTIGATE', 'Order the tests that would narrow it down.'],
-    ['PHASE 4 · PRESCRIBE', 'Decide on a plan, then follow it to the cell.'],
-    ['PHASE 5 · WARD ROUND', 'Present the case. The round is graded.']
-  ];
-  const phase = $('#hudPhase'), t = $('#missionT'), bar = $('#missionBar'), ward = $('#ward');
-  let hr = 112, done = 0;
-  $$('#wardTools button').forEach(b => b.addEventListener('click', () => {
-    const p = +b.dataset.p;
-    $$('#wardTools button').forEach(x => x.classList.toggle('on', x === b));
-    phase.textContent = steps[p - 1][0]; t.style.opacity = 0; setTimeout(() => { t.textContent = steps[p - 1][1]; t.style.opacity = 1; }, 200);
-    bar.style.width = (p / 5 * 100) + '%'; done = Math.max(done, p); hr = Math.max(78, 112 - p * 7);
-    sfx(p === 5 ? 'ok' : 'click'); discover('ward');
-    ward.classList.remove('grade');
-    if (p === 5) { setTimeout(() => ward.classList.add('grade'), 400); check('ward'); setTimeout(() => ward.classList.remove('grade'), 2600); }
+  const stage = $('#wpStage'), btns = $$('#wpList button'); let cur = btns[0];
+  const poster = () => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'wp-poster'; b.setAttribute('aria-label', 'Play video: ' + cur.dataset.title);
+    const im = new Image(); im.src = cur.dataset.poster; im.alt = 'Clinical Descent running in Unreal Engine: ' + cur.dataset.title;
+    const p = document.createElement('span'); p.className = 'wp-play';
+    b.append(im, p); b.addEventListener('click', play); stage.replaceChildren(b);
+  };
+  const play = () => {
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${cur.dataset.yt}?autoplay=1&rel=0&playsinline=1`;
+    f.title = 'Clinical Descent: ' + cur.dataset.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    stage.replaceChildren(f); discover('ward'); check('ward');
+  };
+  btns.forEach(b => b.addEventListener('click', () => {
+    cur = b; btns.forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    sfx('click'); discover('wardVideos'); play();
   }));
-  // ECG
-  const c = $('#ecg'), g = c.getContext('2d'), W = c.width, H = c.height; let x = 0, last = H * .6, phaseT = 0;
-  const hrEl = $('#hrNum');
-  let vis = false; new IntersectionObserver(es => vis = es[0].isIntersecting).observe(c);
-  function beat(u) { // u in [0,1) along one cardiac cycle
-    if (u < .08) return Math.sin(u / .08 * Math.PI) * -6;               // P
-    if (u < .14) return 0;
-    if (u < .16) return 8;                                                // Q
-    if (u < .19) return -70;                                              // R
-    if (u < .22) return 18;                                               // S
-    if (u < .34) return 0;
-    if (u < .48) return Math.sin((u - .34) / .14 * Math.PI) * -14;       // T
-    return 0;
-  }
-  (function draw() {
-    requestAnimationFrame(draw); if (!vis) return;
-    for (let s = 0; s < 2; s++) {
-      phaseT += 1 / 120;
-      g.fillStyle = '#081a20'; g.fillRect(x, 0, 14, H);
-      const y = H * .62 + beat((phaseT * hr / 60) % 1);
-      g.strokeStyle = '#7ff5c8'; g.lineWidth = 2; g.beginPath(); g.moveTo(x, last); g.lineTo(x + 1, y); g.stroke();
-      last = y; x = (x + 1) % W;
-    }
-    hrEl.textContent = 'HR ' + Math.round(hr + Math.sin(performance.now() / 900) * 2);
-  })();
-  discover('ecg', true);
+  document.addEventListener('work-closed', poster); // closing the film drawer stops the video
+  poster();
 }
 
 /* ---------- Map hotspots ---------- */

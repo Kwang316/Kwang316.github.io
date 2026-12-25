@@ -41,18 +41,6 @@ const STOPS = [
 /* ---------- canvas-painted screens ---------- */
 function paint(w, h, fn) { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
 const serif = '"Source Serif 4", Georgia, serif', sans = 'Inter, system-ui, sans-serif', mono = '"JetBrains Mono", monospace';
-const wardTex = () => paint(1600, 1000, (g, W, H) => {
-  const bg = g.createRadialGradient(W * .7, H * .1, 50, W * .6, H * .5, W * .9); bg.addColorStop(0, '#2a5560'); bg.addColorStop(.5, '#17343e'); bg.addColorStop(1, '#0b1d24'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
-  g.strokeStyle = '#aeece022'; g.lineWidth = 2; for (let i = -20; i < 40; i++) { g.beginPath(); g.moveTo(W / 2 + i * 40, H * .55); g.lineTo(W / 2 + i * 160, H); g.stroke(); }
-  g.fillStyle = '#cfeee6'; g.beginPath(); g.roundRect(W * .37, H * .5, W * .3, H * .12, 18); g.fill();
-  g.fillStyle = '#081a20'; g.strokeStyle = '#aeece066'; g.beginPath(); g.roundRect(W * .7, H * .22, W * .15, H * .17, 10); g.fill(); g.stroke();
-  g.strokeStyle = '#7ff5c8'; g.lineWidth = 4; g.beginPath(); const mx = W * .7, my = H * .32; g.moveTo(mx + 10, my); g.lineTo(mx + 70, my); g.lineTo(mx + 85, my - 20); g.lineTo(mx + 100, my + 30); g.lineTo(mx + 112, my - 60); g.lineTo(mx + 128, my + 20); g.lineTo(mx + 140, my); g.lineTo(mx + 230, my); g.stroke();
-  g.fillStyle = '#103540ee'; g.strokeStyle = '#e1fff133'; g.beginPath(); g.roundRect(W * .05, H * .22, W * .3, H * .27, 18); g.fill(); g.stroke();
-  g.fillStyle = '#aeece0'; g.font = `700 22px ${sans}`; g.fillText('BED 3 · ADMISSION', W * .08, H * .29);
-  g.fillStyle = '#eff9f6'; g.font = `500 40px ${sans}`; g.fillText('Short of breath since', W * .08, H * .36); g.fillText('this morning.', W * .08, H * .41);
-  g.fillStyle = '#eff9f6'; g.font = `600 30px ${sans}`; g.fillText('CLINICAL DESCENT', W * .05, H * .1); g.font = `500 20px ${mono}`; g.fillStyle = '#c0dbd7'; g.fillText('WARD 5B', W * .05, H * .14); g.fillText('PHASE 2 · EXAMINE', W * .8, H * .1);
-  g.fillStyle = '#f2fffb'; g.font = `italic 600 150px ${serif}`; g.textAlign = 'right'; g.fillText('Ward 5B', W * .95, H * .82);
-});
 const syncTex = () => paint(1600, 1000, (g, W, H) => {
   g.fillStyle = '#fbf9f4'; g.fillRect(0, 0, W, H);
   g.fillStyle = '#1c1815'; g.font = `600 52px ${sans}`; g.fillText('Notochord Sync', 90, 130); g.fillStyle = '#6f665d'; g.font = `500 32px ${mono}`; g.fillText('Anki add-on', W - 330, 130);
@@ -229,7 +217,7 @@ export async function initHolo() {
     } else if (s.panel === 'wipe') add(holoPanel(null, W, W / 1.6, '#ff4f6e', mkWipe()), 0, 0);
     else if (s.panel === 'tours') { add(holoPanel(tex(A + 'body-tour-marrow.webp'), W, W / 1.6, '#fff1e0'), 0, 0); add(holoPanel(tex(A + 'body-tour-physiology.webp'), .17, .106, '#fff1e0'), -.24, -.14, -.04, .4); add(holoPanel(tex(A + 'body-tour-neuro.webp'), .17, .106, '#fff1e0'), .24, -.14, -.04, -.4); }
     else if (s.panel === 'beyond') { add(holoPanel(tex(A + 'greek.webp'), .28, .175, '#ffd27a'), -.12, .03); add(holoPanel(statsTex(), .2, .125, '#ffd27a'), .2, -.07, .03, -.3); }
-    else { const map = s.panel === 'ward' ? wardTex() : s.panel === 'sync' ? syncTex() : tex(A + 'biochem-map.webp'); add(holoPanel(map, W, s.panel === 'map' ? W / 1.6 : W / 1.6, HL[s.hl]), 0, 0); }
+    else { const map = s.panel === 'ward' ? tex(A + 'ward5b-panel.webp') : s.panel === 'sync' ? syncTex() : tex(A + 'biochem-map.webp'); add(holoPanel(map, W, s.panel === 'map' ? W / 1.6 : W / 1.6, HL[s.hl]), 0, 0); }
     scene.add(g); panels.push(g); clickables.push(g);
   });
 
@@ -319,7 +307,7 @@ export async function initHolo() {
     el.classList.add('in'); $$('.reveal, .split', el).forEach(r => r.classList.add('in'));
     drawer.classList.add('on'); drawer.setAttribute('aria-hidden', 'false'); root.classList.add('drawer-open'); sfx('open'); $('#dX').focus();
   }
-  function closeWork() { if (!held) return; holder.replaceWith(held); held = null; drawer.classList.remove('on'); drawer.setAttribute('aria-hidden', 'true'); root.classList.remove('drawer-open'); sfx('close'); }
+  function closeWork() { if (!held) return; holder.replaceWith(held); held = null; drawer.classList.remove('on'); drawer.setAttribute('aria-hidden', 'true'); root.classList.remove('drawer-open'); document.dispatchEvent(new Event('work-closed')); sfx('close'); }
   $('#dX').onclick = closeWork; addEventListener('keydown', e => { if (e.key === 'Escape') closeWork(); });
   let openSel = null; $('#hOpenWork').onclick = () => openSel && openWork(openSel);
 
