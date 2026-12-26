@@ -5,6 +5,7 @@ import * as UI from './ui.js';
 import * as L from './learn.js';
 import * as T from './tools.js';
 import * as A from './after.js';
+import { initTrailer } from './trailer.js';
 
 const safe = (name, fn) => { try { fn(); } catch (e) { console.warn('[' + name + ']', e); } };
 
@@ -85,6 +86,7 @@ safe('lightbox', UI.initLightbox);
 safe('ward', UI.initWard);
 safe('hotspots', UI.initHotspots);
 safe('videos', UI.initVideos);
+safe('trailer', initTrailer);
 safe('wipe', UI.initWipe);
 safe('sync', UI.initSync);
 safe('ring', UI.initRing);

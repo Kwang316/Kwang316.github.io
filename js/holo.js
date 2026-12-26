@@ -7,6 +7,7 @@ import { RenderPass } from './vendor/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from './vendor/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from './vendor/addons/postprocessing/OutputPass.js';
 import { $, $$, prefs, sfx, clamp, lerp, isTouch } from './core.js';
+import { placeTrailer, trailerCovers } from './trailer.js';
 
 const A = 'assets/notochord/';
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -280,12 +281,13 @@ export async function initHolo() {
   const signalT = kf => { const a = Math.floor(kf), b = Math.min(N - 1, a + 1), f = kf - a; return kT[a] + (kT[b] - kT[a]) * f; };
 
   /* ---- scroll track + chapters + minimap + layers ---- */
-  const track = document.createElement('div'); track.id = 'filmTrack'; track.style.height = (N - 1) * 80 + 100 + 'vh'; document.body.appendChild(track);
+  const track = document.createElement('div'); track.id = 'filmTrack'; track.style.height = (N - 1) * 80 + 100 + 'vh'; document.body.appendChild(track); placeTrailer(track);
+  const T0 = () => track.offsetTop; // the tour starts where the trailer ends
   const capKs = S.map((s, k) => ({ k, s })).filter(x => typeof x.s.stop === 'number');
   $('#hChapters').innerHTML = capKs.map(x => `<a href="#" data-k="${x.k}"><i></i><span>${STOPS[x.s.stop].organ}</span></a>`).join('');
-  const scrollToK = k => { const max = document.documentElement.scrollHeight - innerHeight; scrollTo({ top: k / (N - 1) * max, behavior: prefs.reduce ? 'auto' : 'smooth' }); };
+  const scrollToK = k => { const t0 = T0(), max = document.documentElement.scrollHeight - innerHeight - t0; scrollTo({ top: t0 + k / (N - 1) * max, behavior: prefs.reduce ? 'auto' : 'smooth' }); };
   $('#hChapters').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); scrollToK(+a.dataset.k); sfx('click'); });
-  $('#endReplay').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+  $('#endReplay').onclick = () => scrollTo({ top: T0(), behavior: 'smooth' });
   $('#endAtlas').onclick = () => setAtlas(true);
   $('#endFull').onclick = () => document.dispatchEvent(new Event('film-classic'));
   // layer toggles
@@ -444,13 +446,14 @@ export async function initHolo() {
   const show = (el, on) => el.classList.toggle('on', on);
   renderer.setAnimationLoop(now => {
     const dt = clamp((now - last) / 1000, 0, .1); last = now; U.uTime.value = now / 1000;
+    if (trailerCovers()) return; // nothing of the body shows, so let the video have the GPU
     if (root.classList.contains('drawer-open')) { composer.render(); return; }
     if (atlasOn) { atlasFrame(dt, now / 1000); composer.render(); return; }
     head.visible = true; sparks.forEach(s => s.visible = true);
     // the body materializes, feet to crown
     const age = (now - born) / 1000; U.uScan.value = prefs.reduce ? 2 : Math.min(2, -.05 + age * .55);
     if (age > 3.6) $('#hCue').innerHTML = 'Scroll to follow the signal';
-    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight), target = clamp(scrollY / max, 0, 1);
+    const t0 = T0(), max = Math.max(1, document.documentElement.scrollHeight - innerHeight - t0), target = clamp((scrollY - t0) / max, 0, 1);
     cur += (target - cur) * (prefs.reduce ? 1 : 1 - Math.exp(-dt * 2.4));
     const k = cur * (N - 1), t = now / 1000, ez = 1 - Math.exp(-dt * 4.5), ez2 = 1 - Math.exp(-dt * 7);
     camC.getPoint(cur, cp); lookC.getPoint(cur, cl); const lv = lensC.getPoint(cur);

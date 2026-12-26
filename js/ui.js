@@ -251,7 +251,7 @@ export function initHotspots() {
 
 /* ---------- Videos: play in view; reel pauses to ask ---------- */
 export function initVideos() {
-  const vids = $$('video');
+  const vids = $$('video:not(.tr-v)');
   const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && !prefs.reduce && !v.dataset.hold) { v.play().catch(() => {}); discover('inview', true); } else v.pause(); }), { threshold: .35 });
   vids.forEach(v => io.observe(v));
   const reel = $('#reel video'), q = $('#reelQ'); let asked = false;
