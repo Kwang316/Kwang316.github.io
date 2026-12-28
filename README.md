@@ -8,6 +8,7 @@ A learning design portfolio: the vision for one learning engine that picks a tea
 
 ```
 index.html            Main page
+ldt/                  Selected projects page, at /ldt/ (keep the project numbers and #project-1 to #project-3)
 css/site.css          Styles
 css/trailer.css       Trailer section after the opening screen
 assets/trailer/       Trailer video (1080p, 720p) and poster
