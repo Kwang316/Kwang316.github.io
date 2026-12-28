@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kevin Wang: Selected Projects in Learning Design and AI</title>
-<meta name="claude:search" content="A plain white portfolio page for Kevin Wang with three numbered learning design projects, each with a description, a screenshot and a short video, then five smaller projects. A reader jumps to a project, watches the demo or opens the prototype.">
+<meta name="claude:search" content="A plain white portfolio page for Kevin Wang with three numbered learning design projects, each with a description, a screenshot and a short video, then smaller projects and a link to an earlier portfolio. A reader jumps to a project, watches the demo or opens the prototype.">
 <meta name="description" content="Three learning design projects by Kevin Wang, with short demonstrations: Interactive Lecture Guides, Notochord Body and Whiteboard Lecture Tutor.">
 <link rel="canonical" href="https://kwang316.github.io/ldt/">
 <style>
@@ -64,6 +64,7 @@ details p { font-size: 16px; color: var(--soft); padding-bottom: 6px; }
 .more img, .more video { border: 1px solid var(--line); border-radius: 6px; aspect-ratio: 16 / 9; object-fit: cover; }
 .more h3 { margin-top: 0; }
 .more .link { display: inline-block; padding: 10px 0; font-weight: 600; }
+.links { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 4px; }
 
 footer.wrap { padding-block: 32px 64px; }
 footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; }
@@ -188,6 +189,34 @@ footer p + p { margin-top: 10px; }
   <div class="text"><h2 id="more">Additional Projects</h2></div>
   <ul class="more">
     <li>
+      <img src="media/games-720.webp" width="720" height="405" loading="lazy" alt="Four scenes from the games. A clinician’s flashlight on a breathless patient in Blackout, a kettle over a fire in Whiteout, and history taking and a face exam in Clinical Descent.">
+      <div>
+        <h3>Clinical Games</h3>
+        <p>Five games in which the player cares for one fictional patient at a time. Blackout, Whiteout, and Green Dark ask the player to read signs from the body when equipment is missing. Last Show follows a trauma assessment in order. Clinical Descent, built in Unreal Engine 5, covers history, exam, and orders, with graded feedback. I designed and built all five.</p>
+        <div class="links">
+          <a class="link" href="https://claude.ai/artifact/GEb1KCza3iSiZ154NfQDSo#care">Blackout, Whiteout, and Clinical Descent clip</a>
+          <a class="link" href="https://claude.ai/artifact/GEb1KCza3iSiZ154NfQDSo#greendark">Green Dark clip</a>
+          <a class="link" href="https://claude.ai/artifact/GEb1KCza3iSiZ154NfQDSo#lastshow">Last Show clip</a>
+          <a class="link" href="https://www.youtube.com/watch?v=ruX8nmUzeog">Clinical Descent gameplay</a>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="media/spark-720.webp" width="720" height="405" loading="lazy" alt="A translucent 3D brain with the hand area of the sensory strip lit up. The caption reads: Sharp. Hot. Right index finger.">
+      <div>
+        <h3>Body Tours</h3>
+        <p>Narrated 3D journeys that each follow one traveler through the body: a pain signal, a bite of food, a red blood cell, a drop of water, and an infection. The Block 3 tour places every lecture from a course block at a stop on one body. I designed and built them, using adapted open anatomy models.</p>
+        <div class="links">
+          <a class="link" href="https://claude.ai/artifact/TpiNPikKp4EbKKDLd59Qf3">Open One Spark</a>
+          <a class="link" href="https://claude.ai/artifact/DzmNWWSijdYN7V8m1qgVuB">Open One Bite</a>
+          <a class="link" href="https://claude.ai/artifact/GEb1KCza3iSiZ154NfQDSo#rbc">One Red Cell clip</a>
+          <a class="link" href="https://claude.ai/artifact/GEb1KCza3iSiZ154NfQDSo#drop">One Drop clip</a>
+          <a class="link" href="https://claude.ai/artifact/GEb1KCza3iSiZ154NfQDSo#intruder">One Intruder clip</a>
+          <a class="link" href="https://claude.ai/artifact/GEb1KCza3iSiZ154NfQDSo#tour">Block 3 tour clip</a>
+        </div>
+      </div>
+    </li>
+    <li>
       <video controls playsinline preload="none" width="1280" height="720" poster="media/map-720.webp" src="media/biochem-map.mp4" aria-label="Biochemistry Map demonstration, 8 seconds, silent"></video>
       <div>
         <h3>Biochemistry Map</h3>
@@ -196,19 +225,44 @@ footer p + p { margin-top: 10px; }
       </div>
     </li>
     <li>
-      <img src="media/bite-720.webp" width="720" height="405" loading="lazy" alt="A close view of the surface of an absorbing cell in the small intestine, with a digestive enzyme standing on it. The caption reads: One cell. Up to 3,000 microvilli.">
+      <img src="media/brainstem-720.webp" width="720" height="405" loading="lazy" alt="A 3D brainstem section with colored nerve fibers running through it. A panel lists what a left lateral medullary lesion affects.">
       <div>
-        <h3>One Bite</h3>
-        <p>A narrated 3D journey that follows a bite of bread, butter, and egg from the mouth through the stomach and small intestine to the liver. I designed and built it, using adapted open anatomy models.</p>
-        <a class="link" href="https://claude.ai/artifact/DzmNWWSijdYN7V8m1qgVuB">Open One Bite</a>
+        <h3>Brainstem Lesions in 3D</h3>
+        <p>A student picks a stroke or cord injury and sees the section it hits, the fibers it cuts, and which side of the body is affected. I designed and built the model and its quizzes.</p>
+        <div class="links">
+          <a class="link" href="https://claude.ai/artifact/GEb1KCza3iSiZ154NfQDSo#stem">Brainstem lesions clip</a>
+        </div>
+        <p class="note">Course slides are blurred.</p>
       </div>
     </li>
     <li>
-      <img src="media/spark-720.webp" width="720" height="405" loading="lazy" alt="A translucent 3D brain with the hand area of the sensory strip lit up. The caption reads: Sharp. Hot. Right index finger.">
+      <video controls playsinline preload="none" width="1280" height="720" poster="media/recall-720.webp" src="media/recall.mp4" aria-label="Notochord Recall demonstration, 8 seconds, silent"></video>
       <div>
-        <h3>One Spark</h3>
-        <p>A narrated 3D journey that follows one pain signal from a fingertip up to the brain and back down to the muscle that bends the arm. I designed and built it, using adapted open anatomy models.</p>
-        <a class="link" href="https://claude.ai/artifact/TpiNPikKp4EbKKDLd59Qf3">Open One Spark</a>
+        <h3>Notochord Recall</h3>
+        <p>A spaced review tool for four spring courses. A student walks through each structure on a 3D body, then names it from memory, and anything missed comes back sooner. I designed and built it.</p>
+        <p class="note">Play the 8-second silent clip.</p>
+      </div>
+    </li>
+    <li>
+      <img src="media/shorts-720.webp" width="720" height="405" loading="lazy" alt="Three vertical lessons side by side: antibody genes shown as computer code, the arm drawn as a blueprint, and the complement system as falling dominoes.">
+      <div>
+        <h3>Notochord Shorts</h3>
+        <p>Short vertical lessons, each with an art style chosen for its idea. Examples include antibody diversity as computer code and the arm as a blueprint. I designed and produced them.</p>
+        <div class="links">
+          <a class="link" href="https://claude.ai/artifact/GEb1KCza3iSiZ154NfQDSo#shorts">Notochord Shorts clip</a>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="media/farmer-720.webp" width="720" height="405" loading="lazy" alt="A close 3D view of a green enzyme with a small orange molecule in its groove. The label reads: Step 1, cut the molecule.">
+      <div>
+        <h3>Teaching Films</h3>
+        <p>The Farmer opens a longer film about acetylcholine, told through one poisoned patient. Notochord Features are long lessons built from course objectives. A separate animation shows how a clot seals a wound. I designed and produced them.</p>
+        <div class="links">
+          <a class="link" href="https://claude.ai/artifact/GEb1KCza3iSiZ154NfQDSo#farmer">The Farmer opening</a>
+          <a class="link" href="https://claude.ai/artifact/GEb1KCza3iSiZ154NfQDSo#feature">Notochord Features clip</a>
+          <a class="link" href="https://claude.ai/artifact/GEb1KCza3iSiZ154NfQDSo#clot">Clot animation</a>
+        </div>
       </div>
     </li>
     <li>
@@ -227,6 +281,43 @@ footer p + p { margin-top: 10px; }
         <a class="link" href="https://tubular-vacherin-9b9ba6.netlify.app/alexandria/">Open Alexandria I</a>
       </div>
     </li>
+    <li>
+      <img src="media/loops-720.webp" width="720" height="405" loading="lazy" alt="Particles forming a loop with three stops: attempt, check, and repair. The caption reads: Attempt the work. Check it. Repair what the check found.">
+      <div>
+        <h3>Loops and Graphs</h3>
+        <p>An animated explainer in which thousands of particles act out how AI agents check and organize their work, one short line at a time. I designed and built it.</p>
+        <div class="links">
+          <a class="link" href="https://claude.ai/artifact/GEb1KCza3iSiZ154NfQDSo#loops">Loops and Graphs clip</a>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="media/schedule-720.webp" width="720" height="405" loading="lazy" alt="A weekly study calendar with four lectures placed on Saturday and an evening review below them.">
+      <div>
+        <h3>Personal Lecture Schedule</h3>
+        <p>A student adds a day of lectures, and the plan places them with an evening review. I designed and built it as part of the lecture guides.</p>
+        <div class="links">
+          <a class="link" href="https://tubular-vacherin-9b9ba6.netlify.app/guides/#week/181">Open the schedule</a>
+        </div>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<section id="earlier-portfolio" aria-labelledby="earlier">
+  <div class="text"><h2 id="earlier">Earlier Portfolio</h2></div>
+  <ul class="more">
+    <li>
+      <img src="media/portfolio-720.webp" width="720" height="405" loading="lazy" alt="A translucent, glowing 3D body with the brain and skeleton visible, from the opening tour of the earlier portfolio.">
+      <div>
+        <h3>Learning Design Portfolio</h3>
+        <p>My earlier portfolio site presents my work as a tour through a 3D body. A separate video page has clips of the projects above.</p>
+        <div class="links">
+          <a class="link" href="https://kwang316.github.io/">Open the earlier portfolio</a>
+          <a class="link" href="https://claude.ai/artifact/GEb1KCza3iSiZ154NfQDSo">Open the video page</a>
+        </div>
+      </div>
+    </li>
   </ul>
 </section>
 
@@ -235,7 +326,7 @@ footer p + p { margin-top: 10px; }
 <footer class="wrap">
   <div class="text">
     <p>These are student-built education projects, not medical advice.</p>
-    <p>Notochord Body is adapted from Z-Anatomy (CC BY-SA 4.0) and BodyParts3D (CC BY 4.0). One Bite and One Spark use shapes adapted from BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japan.</p>
+    <p>Notochord Body is adapted from Z-Anatomy (CC BY-SA 4.0) and BodyParts3D (CC BY 4.0). The body tours use shapes adapted from BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japan. People in the clinical games use MakeHuman models (CC0), and the walking in Whiteout uses the Carnegie Mellon motion capture database. Voices in the clips are synthetic.</p>
   </div>
 </footer>
 
