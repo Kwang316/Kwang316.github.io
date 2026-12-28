@@ -64,6 +64,13 @@ details p { font-size: 16px; color: var(--soft); padding-bottom: 6px; }
 .more img, .more video { border: 1px solid var(--line); border-radius: 6px; aspect-ratio: 16 / 9; object-fit: cover; }
 .more h3 { margin-top: 0; }
 .more .link { display: inline-block; padding: 10px 0; font-weight: 600; }
+.trailer { border-top: 1px solid var(--line); max-width: none; padding-top: 28px; }
+.left { max-width: none; }
+.trailer h3 { margin-top: 0; font-size: 22px; }
+.trailer + figure { margin-top: 18px; }
+.shot { display: block; }
+.shot .btn { margin-top: 14px; }
+.shot:hover .btn { background: #6d1414; }
 .links { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 4px; }
 
 footer.wrap { padding-block: 32px 64px; }
@@ -302,6 +309,14 @@ footer p + p { margin-top: 10px; }
       </div>
     </li>
   </ul>
+  <div class="text trailer">
+    <h3>Trailer</h3>
+    <p>An 84-second look at these projects together.</p>
+  </div>
+  <figure>
+    <a class="shot" href="https://claude.ai/artifact/GEb1KCza3iSiZ154NfQDSo"><img src="media/trailer-1280.webp" srcset="media/trailer-640.webp 640w, media/trailer-1280.webp 1280w" sizes="(max-width: 1008px) 92vw, 960px" width="1280" height="720" loading="lazy" alt="Opening of the trailer. The title reads: Learning tools for medical students. Behind it are scenes from several projects."><span class="btn">Watch the Trailer</span></a>
+    <figcaption class="left">Opens my video page, where the trailer is at the top. It has sound.</figcaption>
+  </figure>
 </section>
 
 <section id="earlier-portfolio" aria-labelledby="earlier">
