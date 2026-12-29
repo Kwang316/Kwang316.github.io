@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kevin Wang: Selected Projects in Learning Design and AI</title>
 <meta name="claude:search" content="A plain white portfolio page for Kevin Wang with three numbered learning design projects, each with a description, a screenshot and a short video, then smaller projects and a link to an earlier portfolio. A reader jumps to a project, watches the demo or opens the prototype.">
-<meta name="description" content="Three learning design projects by Kevin Wang, with short demonstrations: Interactive Lecture Guides, Notochord Body and Whiteboard Lecture Tutor.">
+<meta name="description" content="Watch demos of Notochord Interactive Study Guides, Notochord Body and Whiteboard Lecture Tutor, and try a sample pharmacokinetics lecture.">
 <link rel="canonical" href="https://kwang316.github.io/ldt/">
 <style>
 :root {
@@ -69,9 +69,15 @@ figure + .more { margin-top: 36px; border-top: 1px solid var(--line); }
 .left { max-width: none; }
 .trailer h3 { margin-top: 0; font-size: 22px; }
 .trailer + figure { margin-top: 18px; }
-.shot { display: block; }
-.shot .btn { margin-top: 14px; }
-.shot:hover .btn { background: #6d1414; }
+.chapters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+.chapters button { text-align: left; background: transparent; border: 0; border-top: 3px solid var(--line); color: var(--ink); font: 600 15px/1.35 system-ui, sans-serif; padding: 10px 0; cursor: pointer; }
+.chapters span { display: block; margin-bottom: 3px; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--soft); }
+.chapters button:hover, .chapters [aria-current] { color: var(--accent); border-color: currentColor; }
+.go .btn + a { margin-left: 18px; display: inline-block; }
+@media (max-width: 640px) {
+  .chapters { grid-template-columns: repeat(2, 1fr); gap: 6px 16px; }
+  .go .btn + a { display: block; margin: 12px 0 0; }
+}
 .links { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 4px; }
 
 footer.wrap { padding-block: 32px 64px; }
@@ -95,7 +101,7 @@ footer p + p { margin-top: 10px; }
     <p class="sub">Selected Projects in Learning Design and AI</p>
     <p class="intro">I’m a master’s student at Touro University California and a contributor to Notochord. I build tools that help students work through difficult concepts and connect visual explanations with their course material.</p>
     <nav class="toc" aria-label="Projects">
-      <a href="#project-1">Project 1: Interactive Lecture Guides</a>
+      <a href="#project-1">Project 1: Notochord Interactive Study Guides</a>
       <a href="#project-2">Project 2: Notochord Body</a>
       <a href="#project-3">Project 3: Whiteboard Lecture Tutor</a>
     </nav>
@@ -106,31 +112,33 @@ footer p + p { margin-top: 10px; }
 
 <section id="project-1" aria-labelledby="p1">
   <div class="text">
-    <h2 id="p1">Project 1: Interactive Lecture Guides</h2>
+    <h2 id="p1">Project 1: Notochord Interactive Study Guides</h2>
     <p class="status">Prototype</p>
     <h3>The Learning Problem</h3>
     <p>In a fast lecture, a student can lose the professor’s reasoning on one slide and never find the way back to it. By evening, it is hard to say which slides need another look.</p>
     <h3>My Contribution</h3>
     <p>I designed and built the guides during my semester, including the study summaries, interactive models, practice questions, and evening review plan.</p>
     <h3>How It Works</h3>
-    <p>Each guide has three parts: before, during, and after class. A student makes a prediction, changes a value in a model to test it, and flags any slide that is still unclear. Flagged slides and missed questions go into that night’s plan, so review starts with what the student did not understand.</p>
-    <p class="go"><a class="btn" href="https://tubular-vacherin-9b9ba6.netlify.app/guides/">Try the Prototype</a></p>
-    <p class="note">Opens a sample guide on pharmacokinetics. No account needed.</p>
+    <p>Before class, a short reel introduces one idea and asks a recall question. During class, an animated model sits beside the slide it explains. After class, students answer practice questions and see the reasoning behind each answer.</p>
+    <p class="go"><button class="btn" type="button" data-play="v1">Watch the Demo</button><a href="https://tubular-vacherin-9b9ba6.netlify.app/guides/">Try the pharmacokinetics prototype</a></p>
+    <p class="note">The public prototype covers one lecture. The video shows the four-course version.</p>
   </div>
   <figure>
-    <img src="media/guides-shot-1280.webp" srcset="media/guides-shot-640.webp 640w, media/guides-shot-1280.webp 1280w" sizes="(max-width: 1008px) 92vw, 960px" width="1280" height="720" alt="A lecture guide in its During view. A study slide shows the fraction of a drug remaining over time. Beside it are a Flag slide 1 button, a box for notes, and a count of slides saved for tonight.">
-    <figcaption>The During view, with a study slide on the left and the flag and notes on the right. The slides in this public sample are original study summaries.</figcaption>
-  </figure>
-  <figure>
-    <video controls playsinline preload="none" width="1280" height="720" poster="media/guides-poster.jpg" aria-label="Demonstration of Interactive Lecture Guides, 29 seconds">
-      <source src="media/guides.mp4" type="video/mp4">
-      <track kind="captions" srclang="en" label="English" src="media/guides.vtt">
+    <video id="v1" controls playsinline preload="metadata" width="1280" height="720" poster="media/notochord-courses.webp" aria-label="Notochord study guide demo, 44 seconds, starting on Your courses">
+      <source src="media/notochord-guide.mp4" type="video/mp4">
+      <track kind="captions" srclang="en" label="English" src="media/notochord-guide.vtt">
     </video>
-    <figcaption>Demonstration, 29 seconds. Music only, with on-screen text.</figcaption>
+    <div class="chapters" role="group" aria-label="Jump to a part of the study guide demo">
+      <button type="button" data-start="0" aria-controls="v1" aria-current="step"><span>0:00</span>Your courses</button>
+      <button type="button" data-start="4" aria-controls="v1"><span>0:04</span>Prelecture reels</button>
+      <button type="button" data-start="11" aria-controls="v1"><span>0:11</span>Main lecture</button>
+      <button type="button" data-start="29.667" aria-controls="v1"><span>0:30</span>Postlecture practice</button>
+    </div>
+    <figcaption class="left">44 seconds, silent. Course slides are blurred. Select a chapter to play from that point.</figcaption>
   </figure>
   <details>
     <summary>Read what happens in the video</summary>
-    <p>The guide asks what changes when the body clears a drug more slowly. The student keeps volume fixed and halves the clearance from 4 to 2 liters per hour. The curve flattens, and the time to reach half moves from 6.93 to 13.86 hours. Still unsure, the student flags slide 38, and that slide appears in the evening plan.</p>
+    <p>The dashboard shows Anatomy, Immunology, Pharmacology and Physiology II. A student opens Pharmacokinetics, watches a reel about a dam and answers a recall question. During the lecture, two animated containers illustrate drug clearance. Examples from the other three courses follow. After class, the student opens a review plan, answers a practice question tied to slide 38 and sees why the answer is correct.</p>
   </details>
 </section>
 
@@ -196,12 +204,15 @@ footer p + p { margin-top: 10px; }
 <section id="additional-projects" aria-labelledby="more">
   <div class="text"><h2 id="more">Additional Projects</h2></div>
   <div class="text trailer">
-    <h3>Trailer</h3>
-    <p>An 84-second look at these projects together.</p>
+    <h3 id="trailer">Trailer</h3>
+    <p>Learning tools for medical students</p>
   </div>
   <figure>
-    <a class="shot" href="https://claude.ai/artifact/GEb1KCza3iSiZ154NfQDSo"><img src="media/trailer-1280.webp" srcset="media/trailer-640.webp 640w, media/trailer-1280.webp 1280w" sizes="(max-width: 1008px) 92vw, 960px" width="1280" height="720" loading="lazy" alt="Opening of the trailer. The title reads: Learning tools for medical students. Behind it are scenes from several projects."><span class="btn">Watch the Trailer</span></a>
-    <figcaption class="left">Opens my video page, where the trailer is at the top. It has sound.</figcaption>
+    <video id="notochord-trailer" controls playsinline preload="none" width="1920" height="1080" poster="media/trailer-1280.webp" aria-label="Notochord trailer, 1 minute 19 seconds">
+      <source src="media/notochord-trailer.mp4" type="video/mp4">
+      <track kind="captions" srclang="en" label="English" src="media/notochord-trailer.vtt">
+    </video>
+    <figcaption class="left">1 minute 19 seconds, with narration and English captions.</figcaption>
   </figure>
   <ul class="more">
     <li>
@@ -347,6 +358,19 @@ footer p + p { margin-top: 10px; }
 </footer>
 
 <script>
+const guide = document.getElementById('v1');
+const chapters = [...document.querySelectorAll('.chapters button')];
+chapters.forEach(button => button.addEventListener('click', () => {
+  guide.currentTime = Number(button.dataset.start);
+  guide.play().catch(() => {});
+}));
+guide.addEventListener('timeupdate', () => {
+  const active = chapters.filter(button => Number(button.dataset.start) <= guide.currentTime + 0.01).pop();
+  chapters.forEach(button => {
+    if (button === active) button.setAttribute('aria-current', 'step');
+    else button.removeAttribute('aria-current');
+  });
+});
 const videos = [...document.querySelectorAll('video')];
 videos.forEach(v => v.addEventListener('play', () => videos.forEach(o => o !== v && o.pause())));
 document.querySelectorAll('[data-play]').forEach(b => b.addEventListener('click', () => {
