@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kevin Wang: Selected Projects in Learning Design and AI</title>
-<meta name="claude:search" content="A plain white portfolio page for Kevin Wang with three numbered learning design projects, each with a description, a screenshot and a short video, then smaller projects and a link to an earlier portfolio. A reader jumps to a project, watches the demo or opens the prototype.">
-<meta name="description" content="Watch demos of Notochord Interactive Study Guides, Notochord Body and Whiteboard Lecture Tutor, and try a sample pharmacokinetics lecture.">
+<meta name="claude:search" content="A plain white portfolio page for Kevin Wang with one main project, the Notochord Circle study interface, and three numbered learning design projects, each with a description, a screenshot and a short video, then smaller projects and a link to an earlier portfolio. A reader jumps to a project, watches the demo or opens the prototype.">
+<meta name="description" content="Watch demos of Notochord Circle, Notochord Interactive Study Guides, Notochord Body and Whiteboard Lecture Tutor, and try a sample pharmacokinetics lecture.">
 <link rel="canonical" href="https://kwang316.github.io/ldt/">
 <style>
 :root {
@@ -93,7 +93,7 @@ footer p + p { margin-top: 10px; }
 </style>
 </head>
 <body>
-<a class="skip" href="#project-1">Skip to the projects</a>
+<a class="skip" href="#notochord-circle">Skip to the projects</a>
 
 <header class="wrap">
   <div class="text">
@@ -101,6 +101,7 @@ footer p + p { margin-top: 10px; }
     <p class="sub">Selected Projects in Learning Design and AI</p>
     <p class="intro">I’m a master’s student at Touro University California and a contributor to Notochord. I build tools that help students work through difficult concepts and connect visual explanations with their course material.</p>
     <nav class="toc" aria-label="Projects">
+      <a href="#notochord-circle">Main Project: Notochord Circle</a>
       <a href="#project-1">Project 1: Notochord Interactive Study Guides</a>
       <a href="#project-2">Project 2: Notochord Body</a>
       <a href="#project-3">Project 3: Whiteboard Lecture Tutor</a>
@@ -109,6 +110,35 @@ footer p + p { margin-top: 10px; }
 </header>
 
 <main class="wrap">
+
+<section id="notochord-circle" aria-labelledby="p0">
+  <div class="text">
+    <h2 id="p0">Main Project: Notochord Circle</h2>
+    <p class="status">Working prototype</p>
+    <h3>The Learning Problem</h3>
+    <p>A student sits down with one free hour and a dozen ways to study. Choosing between lectures, tools, and deadlines uses up attention before any learning starts.</p>
+    <h3>My Contribution</h3>
+    <p>I designed this new interface for Notochord and built the working prototype, including the home screen, the ring pages, and the study plan. The lessons, questions, and flashcards it opens are tools Notochord already offers.</p>
+    <h3>How It Works</h3>
+    <p>The next thing to do sits in the middle of a circle, and each piece of the ring is one topic from the lecture. Lessons and questions open the same way, with the picture or question in the middle and ideas or answers branching from it. Closing a topic fills in its piece of the ring.</p>
+    <p style="margin-top: 14px">The study plan turns today’s classes and exam dates into steps. Students choose how deep to go and the order of the tools, and the plan warns them when time runs short. They can also switch to a side by side view or change how everything looks.</p>
+    <p class="go"><button class="btn" type="button" data-play="v0">Watch the Trailer</button><a href="/notochord-ui/">See the design in pictures</a></p>
+  </div>
+  <figure>
+    <video id="v0" controls playsinline preload="none" width="1280" height="720" poster="media/circle-circle-1600.webp" aria-label="Notochord Circle trailer, 1 minute 45 seconds, silent with captions">
+      <source src="media/notochord-circle.mp4" type="video/mp4">
+    </video>
+    <figcaption>Trailer, 1 minute 45 seconds. Silent, with captions on screen. The lesson content is a sample written for the video.</figcaption>
+  </figure>
+  <figure>
+    <img src="media/circle-plan-1600.webp" srcset="media/circle-plan-800.webp 800w, media/circle-plan-1600.webp 1600w" sizes="(max-width: 1008px) 92vw, 960px" width="1600" height="900" loading="lazy" alt="The study plan. On the left, a choice of depth and three lectures for today. On the right, numbered ways to study the selected lecture.">
+    <figcaption>The study plan, with today’s lectures on the left and the ways to study each one on the right.</figcaption>
+  </figure>
+  <details>
+    <summary>Read what happens in the video</summary>
+    <p>A circle shows five topics left in a lecture on the heart. The student taps one piece of the ring, recalls an answer, and answers two questions, and that piece fills in. A lesson opens as a ring of topics, with a diagram of blood flow in the middle. Arrow keys move between today’s lectures, and zooming out shows every class. In the study plan, the student picks a depth and orders the tools for each lecture, and the plan stays beside the page while studying. Moving an exam earlier brings up a warning that time is short, and adding minutes per day fixes it. Last, the student changes how the circle looks.</p>
+  </details>
+</section>
 
 <section id="project-1" aria-labelledby="p1">
   <div class="text">
