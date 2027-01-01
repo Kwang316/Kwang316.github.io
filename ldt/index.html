@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kevin Wang: Selected Projects in Learning Design and AI</title>
-<meta name="claude:search" content="A plain white portfolio page for Kevin Wang with one main project, the Notochord Circle study interface, and three numbered learning design projects, each with a description, a screenshot and a short video, then smaller projects and a link to an earlier portfolio. A reader jumps to a project, watches the demo or opens the prototype.">
-<meta name="description" content="Watch demos of Notochord Circle, Notochord Interactive Study Guides, Notochord Body and Whiteboard Lecture Tutor, and try a sample pharmacokinetics lecture.">
+<meta name="claude:search" content="A plain white portfolio page for Kevin Wang with one main project, the Notochord UI study interface, and three numbered learning design projects, each with a description, a screenshot and a short video, then smaller projects and a link to an earlier portfolio. A reader jumps to a project, watches the demo or opens the prototype.">
+<meta name="description" content="Watch demos of Notochord UI, Notochord Interactive Study Guides, Notochord Body and Whiteboard Lecture Tutor, and try a sample pharmacokinetics lecture.">
 <link rel="canonical" href="https://kwang316.github.io/ldt/">
 <style>
 :root {
@@ -62,6 +62,8 @@ details p { font-size: 16px; color: var(--soft); padding-bottom: 6px; }
 .more li { display: grid; grid-template-columns: 300px 1fr; gap: 28px; align-items: start; padding: 28px 0; border-top: 1px solid var(--line); }
 .more li:first-child { border-top: 0; }
 .more img, .more video { border: 1px solid var(--line); border-radius: 6px; aspect-ratio: 16 / 9; object-fit: cover; }
+.soon { display: grid; place-items: center; aspect-ratio: 16 / 9; border: 1px dashed #b9b2ac; border-radius: 6px; background: #f8f6f4; color: var(--soft); font-size: 15px; font-weight: 600; }
+.shots { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .more h3 { margin-top: 0; }
 .more .link { display: inline-block; padding: 10px 0; font-weight: 600; }
 .trailer { max-width: none; padding-top: 28px; }
@@ -90,10 +92,11 @@ footer p + p { margin-top: 10px; }
   section { padding: 48px 0; }
   .more li { grid-template-columns: 1fr; gap: 16px; }
 }
+@media (max-width: 640px) { .shots { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
-<a class="skip" href="#notochord-circle">Skip to the projects</a>
+<a class="skip" href="#notochord-ui">Skip to the projects</a>
 
 <header class="wrap">
   <div class="text">
@@ -101,7 +104,7 @@ footer p + p { margin-top: 10px; }
     <p class="sub">Selected Projects in Learning Design and AI</p>
     <p class="intro">I’m a master’s student at Touro University California and a contributor to Notochord. I build tools that help students work through difficult concepts and connect visual explanations with their course material.</p>
     <nav class="toc" aria-label="Projects">
-      <a href="#notochord-circle">Main Project: Notochord Circle</a>
+      <a href="#notochord-ui">Main Project: Notochord UI</a>
       <a href="#project-1">Project 1: Notochord Interactive Study Guides</a>
       <a href="#project-2">Project 2: Notochord Body</a>
       <a href="#project-3">Project 3: Whiteboard Lecture Tutor</a>
@@ -111,9 +114,10 @@ footer p + p { margin-top: 10px; }
 
 <main class="wrap">
 
-<section id="notochord-circle" aria-labelledby="p0">
+<section id="notochord-ui" aria-labelledby="p0">
+  <span id="notochord-circle"></span>
   <div class="text">
-    <h2 id="p0">Main Project: Notochord Circle</h2>
+    <h2 id="p0">Main Project: Notochord UI</h2>
     <p class="status">Working prototype</p>
     <h3>The Learning Problem</h3>
     <p>A student sits down with one free hour and a dozen ways to study. Choosing between lectures, tools, and deadlines uses up attention before any learning starts.</p>
@@ -125,7 +129,7 @@ footer p + p { margin-top: 10px; }
     <p class="go"><button class="btn" type="button" data-play="v0">Watch the Trailer</button><a href="/notochord-ui/">See the design in pictures</a></p>
   </div>
   <figure>
-    <video id="v0" controls playsinline preload="none" width="1280" height="720" poster="media/circle-circle-1600.webp" aria-label="Notochord Circle trailer, 1 minute 45 seconds, silent with captions">
+    <video id="v0" controls playsinline preload="none" width="1280" height="720" poster="media/circle-circle-1600.webp" aria-label="Notochord UI trailer, 1 minute 45 seconds, silent with captions">
       <source src="media/notochord-circle.mp4" type="video/mp4">
     </video>
     <figcaption>Trailer, 1 minute 45 seconds. Silent, with captions on screen. The lesson content is a sample written for the video.</figcaption>
@@ -256,6 +260,27 @@ footer p + p { margin-top: 10px; }
           <a class="link" href="https://claude.ai/artifact/GEb1KCza3iSiZ154NfQDSo#lastshow">Last Show clip</a>
           <a class="link" href="https://www.youtube.com/watch?v=ruX8nmUzeog">Clinical Descent gameplay</a>
         </div>
+      </div>
+    </li>
+    <li>
+      <div class="soon">Pictures coming soon</div>
+      <div>
+        <h3>New Games</h3>
+        <p>A new set of 3D games built around my spring lectures in anatomy, immunology, endocrine physiology, and pharmacology. I am designing and building them now.</p>
+        <p class="note">In progress. Pictures and links will be added here.</p>
+      </div>
+    </li>
+    <li>
+      <img src="media/pitcher-residents-960.webp" width="960" height="540" loading="lazy" alt="Two resident doctors talk beside a computer on a dim hospital floor at night.">
+      <div>
+        <h3>Higgsfield Demo: The Pitcher</h3>
+        <p>A short medical drama that teaches through one fictional patient. After a head injury she is constantly thirsty, and two residents work out why from her urine output and lab results. I designed and produced it, using Higgsfield to generate the hospital scenes.</p>
+        <p class="note">Snapshots from a 2 minute 42 second film. The people are AI-generated.</p>
+      </div>
+      <div class="shots">
+        <img src="media/pitcher-pitcher-960.webp" width="960" height="540" loading="lazy" alt="A patient’s hand with a hospital wristband reaches for a plastic water pitcher.">
+        <img src="media/pitcher-monitor-960.webp" width="960" height="540" loading="lazy" alt="A hospital monitor shows plasma osmolality 305 and urine osmolality 90, and asks: What would you expect the kidneys to do?">
+        <img src="media/pitcher-bedside-960.webp" width="960" height="540" loading="lazy" alt="A resident leans in to talk with the patient at the bedside, next to the water pitcher.">
       </div>
     </li>
     <li>
